@@ -1,0 +1,25 @@
+# Copie para models.toml e ajuste. Cada bloco é um modelo, escolhido com `--model <nome>`.
+# As chaves nunca ficam aqui: `api_key_env` diz qual variável de ambiente ler.
+# Os nomes de modelo abaixo são exemplos.
+
+[models.qwen-hf]
+provider = "huggingface"
+model = "Qwen/Qwen3-VL-8B-Instruct"
+api_key_env = "HF_TOKEN"
+# hf_bill_to = "minha-org"             # cobra a organização em vez do usuário
+
+[models.qwen-local]
+provider = "local"                      # qualquer servidor compatível com a API da OpenAI
+model = "qwen2.5vl:7b"
+base_url = "http://localhost:11434/v1"  # Ollama; vLLM e LM Studio também servem
+
+[models.gpt]
+provider = "openai"
+model = "gpt-4.1-mini"
+api_key_env = "OPENAI_API_KEY"
+price_per_mtok = { input = 0.4, output = 1.6 }
+
+[models.gemini]
+provider = "gemini"
+model = "gemini-2.5-flash"
+api_key_env = "GEMINI_API_KEY"

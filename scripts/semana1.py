@@ -7,6 +7,9 @@
 Só usa métricas determinísticas do ExtractBench (nenhuma chamada a LLM-juiz).
 Para cada falha, verifica se era só diferença de formato (máscara, data, caixa):
 é isso que mostra o que um comparador brasileiro mudaria.
+
+Com --br, `evaluate` e `probe` usam o adaptador da fase 2 (br_extract_eval.extractbench):
+métricas br_*, coerção por campo e desfecho por campo (omitido, inventado, errado).
 """
 
 from __future__ import annotations
@@ -186,6 +189,85 @@ def evaluate(records, raw_schemas) -> dict:
     return {"stats": stats, "examples": examples}
 
 
+def br_kind(name: str, spec: dict) -> str:
+    """Tipo brasileiro de cada campo do schema do dataset."""
+    t = spec.get("type", "string")
+    if t == "number":
+        return "moeda"
+    if t in ("date", "enum"):
+        return {"date": "data", "enum": "enum"}[t]
+    if "cpf" in name:
+        return "cpf"
+    if ID_FIELDS.search(name):
+        return "identificador"
+    return "texto"
+
+
+def br_schema(raw_fields: dict) -> dict:
+    from br_extract_eval.extractbench import field_schema
+
+    props = {}
+    for name, spec in raw_fields.items():
+        kind = br_kind(name, spec)
+        # texto com o mesmo limiar do string_fuzzy da rodada da semana 1
+        props[name] = field_schema(kind, threshold=0.85) if kind == "texto" else field_schema(kind)
+    return {"type": "object", "properties": props}
+
+
+def evaluate_br(records, raw_schemas) -> dict:
+    from br_extract_eval.extractbench import evaluate as br_evaluate
+
+    stats = defaultdict(Counter)
+    examples = []
+    for rec in records:
+        raw = raw_schemas[rec["id"]]
+        res = br_evaluate(br_schema(raw), rec["expected"], rec.get("output"))
+        if rec.get("output") is None:
+            stats[(rec["type"], "<documento>")]["erro_modelo"] += 1
+        for field, r in res.fields.items():
+            c = stats[(rec["type"], field)]
+            c["total"] += 1
+            c[r.outcome.value] += 1
+            if r.detail:
+                c[f"{r.outcome.value}:{r.detail}"] += 1
+            if not r.ok and len(examples) < 15:
+                g, p = rec["expected"].get(field), (rec.get("output") or {}).get(field)
+                examples.append((rec["id"], field, g, p, r.outcome.value, r.detail))
+    return {"stats": stats, "examples": examples}
+
+
+def print_summary_br(result, title):
+    stats = result["stats"]
+    print(f"\n## {title}\n")
+    print("| Tipo | Campo | Total | Correto | Só formato | Errado | Omitido | Inventado |")
+    print("| --- | --- | --- | --- | --- | --- | --- | --- |")
+    tot = Counter()
+    for (t, f), c in sorted(stats.items()):
+        if f == "<documento>":
+            continue
+        tot.update({k: v for k, v in c.items()})
+        print(
+            f"| {t} | {f} | {c['total']} | {c['correto']} | {c['correto:so_formato']} | "
+            f"{c['errado']} | {c['omitido']} | {c['inventado']} |"
+        )
+    if tot["total"]:
+        ok, n = tot["correto"], tot["total"]
+        print(
+            f"\nTotal: {ok}/{n} corretos ({ok / n:.0%}); "
+            f"{tot['correto:so_formato']} só passaram pela normalização; "
+            f"{tot['errado']} errados, {tot['omitido']} omitidos, {tot['inventado']} inventados."
+        )
+    erros_modelo = sum(c["erro_modelo"] for c in stats.values())
+    print(f"Documentos sem saída do modelo: {erros_modelo}. Documentos abortados: 0.")
+    diag = Counter()
+    for c in stats.values():
+        diag.update({k: v for k, v in c.items() if ":" in k})
+    print("Diagnósticos:", dict(diag))
+    print("\nExemplos:")
+    for ex in result["examples"]:
+        print("  ", ex)
+
+
 def print_summary(result, title):
     stats = result["stats"]
     print(f"\n## {title}\n")
@@ -225,8 +307,11 @@ def cmd_evaluate(args):
     if not records:
         sys.exit(f"Nenhuma saída em {OUT / args.model}; rode `predict` antes.")
     errs = [r for r in records if r.get("error")]
-    result = evaluate(records, _raw_schemas())
-    print_summary(result, f"ExtractBench — {args.model} ({len(records)} docs, {len(errs)} erros)")
+    title = f"ExtractBench — {args.model} ({len(records)} docs, {len(errs)} erros)"
+    if args.br:
+        print_summary_br(evaluate_br(records, _raw_schemas()), title + " — métricas br_*")
+    else:
+        print_summary(evaluate(records, _raw_schemas()), title)
     ok = [r for r in records if not r.get("error")]
     if ok:
         lat = sorted(r["latency_s"] for r in ok)
@@ -262,7 +347,11 @@ def cmd_probe(args):
             {"id": doc.id, "type": doc.doc_type, "expected": doc.expected, "output": pred}
         )
         raws[doc.id] = raw
-    print_summary(evaluate(records, raws), "Sonda: saídas corretas com formato diferente")
+    title = "Sonda: saídas corretas com formato diferente"
+    if args.br:
+        print_summary_br(evaluate_br(records, raws), title + " — métricas br_*")
+    else:
+        print_summary(evaluate(records, raws), title)
 
 
 def main():
@@ -272,8 +361,10 @@ def main():
     pr = sub.add_parser("predict")
     pr.add_argument("--model", required=True)
     pr.add_argument("--force", action="store_true")
-    sub.add_parser("evaluate").add_argument("--model", required=True)
-    sub.add_parser("probe")
+    ev = sub.add_parser("evaluate")
+    ev.add_argument("--model", required=True)
+    ev.add_argument("--br", action="store_true", help="avalia com as métricas br_* (fase 2)")
+    sub.add_parser("probe").add_argument("--br", action="store_true")
     args = p.parse_args()
     {"predict": cmd_predict, "evaluate": cmd_evaluate, "probe": cmd_probe}[args.cmd](args)
 

@@ -1,23 +1,7 @@
 import pytest
+from fakes import CNPJ, CPF, make_chave
 
 from br_extract_eval.comparators import chave_nfe, cnpj, cpf
-
-
-def _make_cpf(base9: str) -> str:
-    d = base9
-    for n in (9, 10):
-        s = sum(int(d[i]) * (n + 1 - i) for i in range(n))
-        d += str((s * 10 % 11) % 10)
-    return d
-
-
-def _make_cnpj(base12: str) -> str:
-    d = base12 + str(cnpj._dv(base12, cnpj._W1))
-    return d + str(cnpj._dv(d, cnpj._W2))
-
-
-CPF = _make_cpf("123456789")
-CNPJ = _make_cnpj("112223330001")
 
 
 def test_cpf():
@@ -38,13 +22,8 @@ def test_cnpj():
     assert not cnpj.is_valid("00000000000000")
 
 
-def _make_chave(cnpj_: str, serie: int, numero: int) -> str:
-    base = f"532411{cnpj_}55{serie:03d}{numero:09d}112345678"
-    return base + str(chave_nfe.dv(base))
-
-
 def test_chave_nfe():
-    ch = _make_chave(CNPJ, 1, 10245)
+    ch = make_chave(CNPJ, 1, 10245)
     spaced = " ".join(ch[i : i + 4] for i in range(0, 44, 4))
     assert chave_nfe.is_valid(spaced)
     info = chave_nfe.parse(spaced)

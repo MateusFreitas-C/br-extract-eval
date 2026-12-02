@@ -6,8 +6,8 @@
 Compara cada campo de duas formas:
 - ingênua: string exata, como faria um avaliador genérico sem normalização;
 - brasileira: comparadores que entendem chave, CNPJ, datas, números e texto.
-Itens: alinhamento determinístico (guloso por descrição + valor), com precisão,
-revocação e F1 por item e por campo do item.
+Itens: alinhamento determinístico (br_extract_eval.align: guloso por valor total +
+descrição), com precisão, revocação e F1 por item e por campo do item.
 
 Só números agregados saem no terminal. Saídas por página ficam em
 outputs/nfe/<modelo>/ (fora do git).
@@ -17,13 +17,9 @@ from __future__ import annotations
 
 import argparse
 import json
-import re
 import sys
-import unicodedata
-from collections import defaultdict
+from collections import Counter, defaultdict
 from concurrent.futures import ThreadPoolExecutor
-from datetime import datetime
-from difflib import SequenceMatcher
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -32,7 +28,8 @@ sys.path.insert(0, str(ROOT / "scripts"))
 
 from nfe_preanotar import PROMPT, SCHEMA, to_jpeg  # noqa: E402
 
-from br_extract_eval.comparators import chave_nfe  # noqa: E402
+from br_extract_eval.align import ItemScores, align, item_scores  # noqa: E402
+from br_extract_eval.comparators import FieldResult, compare  # noqa: E402
 from br_extract_eval.env import load_dotenv  # noqa: E402
 
 BASE = ROOT / "data/private/nfe"
@@ -61,83 +58,27 @@ def glob_escape(s: str) -> str:
 
 # --- comparadores ------------------------------------------------------------
 
-
-def _num(v):
-    if v is None or v == "":
-        return None
-    if isinstance(v, (int, float)):
-        return float(v)
-    s = str(v).strip().replace("R$", "").replace(" ", "")
-    if "," in s:
-        s = s.replace(".", "").replace(",", ".")
-    try:
-        return float(s)
-    except ValueError:
-        return None
+KIND = {
+    "tipo_documento": "enum", "chave_acesso": "chave_nfe", "numero": "inteiro",
+    "serie": "inteiro", "data_emissao": "data", "emitente_cnpj": "cnpj",
+    "emitente_razao_social": "texto", "destinatario_documento": "cpf_cnpj",
+    "valor_produtos": "moeda", "desconto": "moeda", "valor_total": "moeda",
+}  # fmt: skip
+ITEM_KIND = {
+    "descricao": "texto", "quantidade": "quantidade",
+    "valor_unitario": "moeda", "valor_total": "moeda",
+}  # fmt: skip
+ITEM_REQUIRED = ("quantidade", "valor_unitario", "valor_total")
 
 
-def _date(v):
-    for fmt in ("%Y-%m-%d", "%d/%m/%Y", "%d-%m-%Y", "%d/%m/%y"):
-        try:
-            return datetime.strptime(str(v).strip()[:10], fmt).date()
-        except ValueError:
-            pass
-    return None
-
-
-def _text(v):
-    s = unicodedata.normalize("NFKD", str(v)).encode("ascii", "ignore").decode()
-    return re.sub(r"\s+", " ", re.sub(r"[^\w ]", " ", s)).strip().lower()
-
-
-def _int(v):
-    d = re.sub(r"\D", "", str(v))
-    return int(d) if d else None
-
-
-def br_equal(field: str, gold, pred) -> bool:
-    if gold is None:
-        return pred in (None, "", 0) if field == "desconto" else pred in (None, "")
-    if pred is None:
-        return False
-    if field == "chave_acesso":
-        return chave_nfe.equals(gold, pred)
-    if field in ("emitente_cnpj", "destinatario_documento"):
-        return re.sub(r"\D", "", str(gold)) == re.sub(r"\D", "", str(pred))
-    if field in ("numero", "serie"):
-        return _int(gold) == _int(pred)
-    if field == "data_emissao":
-        return _date(gold) is not None and _date(gold) == _date(pred)
-    if field in ("valor_produtos", "desconto", "valor_total", "quantidade", "valor_unitario"):
-        g, p = _num(gold), _num(pred)
-        return p is not None and abs(g - p) <= 0.01 + 1e-9
-    if field == "tipo_documento":
-        return str(gold) == str(pred)
-    return _text(gold) == _text(pred)
+def br_result(field: str, gold, pred) -> FieldResult:
+    if field == "desconto":  # desconto zero e desconto ausente são a mesma coisa
+        gold, pred = (None if v in (0, "0", "0,00") else v for v in (gold, pred))
+    return compare(KIND[field], gold, pred)
 
 
 def naive_equal(gold, pred) -> bool:
     return str(gold) == str(pred) if gold is not None else pred is None
-
-
-def align(gold: list[dict], pred: list[dict]) -> list[tuple[int, int]]:
-    """Pareamento guloso 1-1: valor total igual pesa mais, descrição desempata."""
-    pairs = []
-    for i, g in enumerate(gold):
-        for j, p in enumerate(pred):
-            same_val = br_equal("valor_total", g.get("valor_total"), p.get("valor_total"))
-            sim = SequenceMatcher(None, _text(g.get("descricao") or ""),
-                                  _text(p.get("descricao") or "")).ratio()  # fmt: skip
-            score = sim + (1.0 if same_val else 0.0)
-            if score >= 0.6:
-                pairs.append((score, i, j))
-    used_g, used_p, out = set(), set(), []
-    for _, i, j in sorted(pairs, reverse=True):
-        if i not in used_g and j not in used_p:
-            used_g.add(i)
-            used_p.add(j)
-            out.append((i, j))
-    return out
 
 
 # --- comandos ----------------------------------------------------------------
@@ -176,8 +117,9 @@ def cmd_evaluate(args):
         r = json.loads(f.read_text())
         preds[r["pagina"]] = r
     fields = defaultdict(lambda: [0, 0, 0])  # campo -> [br_ok, naive_ok, total]
-    items = defaultdict(lambda: [0, 0, 0])  # campo do item -> [br_ok, naive_ok, total pareados]
-    tp = n_gold = n_pred = 0
+    naive_items = defaultdict(int)  # campo do item -> naive_ok nos pares
+    outcomes = Counter()  # (desfecho, diagnóstico) dos campos do cabeçalho errados
+    items = ItemScores()
     errs = 0
     lats = []
     for stem, g in golds.items():
@@ -193,24 +135,20 @@ def cmd_evaluate(args):
         for f in HEADER:
             if is_cont and f != "tipo_documento":
                 continue
-            fields[f][0] += br_equal(f, gb.get(f), p.get(f))
+            res = br_result(f, gb.get(f), p.get(f))
+            fields[f][0] += res.ok
             fields[f][1] += naive_equal(gb.get(f), p.get(f))
             fields[f][2] += 1
+            if not res.ok:
+                outcomes[(f, res.outcome.value, res.detail or "")] += 1
         if g.get("avaliar_itens") is False:
             continue
         gi, pi = gb.get("itens") or [], p.get("itens") or []
-        pairs = align(gi, pi)
-        n_gold += len(gi)
-        n_pred += len(pi)
-        for i, j in pairs:
-            ok_all = True
-            for f in ("descricao", "quantidade", "valor_unitario", "valor_total"):
-                b = br_equal(f, gi[i].get(f), pi[j].get(f))
-                items[f][0] += b
-                items[f][1] += naive_equal(gi[i].get(f), pi[j].get(f))
-                items[f][2] += 1
-                ok_all &= b if f != "descricao" else True
-            tp += ok_all
+        al = align(gi, pi, keys={"valor_total": "moeda"}, text_key="descricao")
+        items += item_scores(gi, pi, al, fields=ITEM_KIND, required=ITEM_REQUIRED)
+        for i, j, _ in al.pairs:
+            for f in ITEM_KIND:
+                naive_items[f] += naive_equal(gi[i].get(f), pi[j].get(f))
 
     n = len(golds)
     print(f"\n## {args.model}: {n} páginas, {errs} sem resposta válida")
@@ -225,17 +163,20 @@ def cmd_evaluate(args):
         tot_b, tot_n, tot = tot_b + b, tot_n + nv, tot + t
         print(f"| {f} | {b / t:.0%} | {nv / t:.0%} | {t} |")
     print(f"| **cabeçalho (todos)** | **{tot_b / tot:.0%}** | **{tot_n / tot:.0%}** | {tot} |")
+    print("\nErros do cabeçalho por desfecho:")
+    print("| Campo | Desfecho | Diagnóstico | n |")
+    print("| --- | --- | --- | --- |")
+    for (f, o, d), c in sorted(outcomes.items()):
+        print(f"| {f} | {o} | {d or '-'} | {c} |")
     print("\nItens (pareados):")
     print("| Campo do item | Acerto BR | Acerto exato | pares |")
     print("| --- | --- | --- | --- |")
-    for f, (b, nv, t) in items.items():
-        print(f"| {f} | {b / t:.0%} | {nv / t:.0%} | {t} |")
-    prec = tp / n_pred if n_pred else 0
-    rec = tp / n_gold if n_gold else 0
-    f1 = 2 * prec * rec / (prec + rec) if prec + rec else 0
+    for f, (b, t) in items.per_field.items():
+        print(f"| {f} | {b / t:.0%} | {naive_items[f] / t:.0%} | {t} |")
     print(
-        f"\nItens corretos (qtd, unitário e total certos): {tp} de {n_gold} no gabarito, "
-        f"{n_pred} previstos → precisão {prec:.0%}, revocação {rec:.0%}, F1 {f1:.0%}"
+        f"\nItens corretos (qtd, unitário e total certos): {items.correct} de "
+        f"{items.n_expected} no gabarito, {items.n_predicted} previstos → "
+        f"precisão {items.precision:.0%}, revocação {items.recall:.0%}, F1 {items.f1:.0%}"
     )
 
 

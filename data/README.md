@@ -11,6 +11,17 @@ Colunas: `image` (bytes), `schema` (texto "### Esquema JSON: {...}"), `response`
 As "notas fiscais" são faturas portuguesas (sem CNPJ, chave de NF-e ou itens).
 Situação de licença: `docs/decisao-semana-1.md`.
 
+## Correções do gabarito (versionadas)
+
+`data/corrections/br-doc.json` traz as correções revisadas do gabarito do br-doc-extraction
+(documento, campo, valor antigo, valor novo e motivo). `br-extract-eval report` as aplica por
+padrão (`--no-corrections` usa o gabarito original). Cada correção confere o valor antigo: se o
+gabarito baixado não tiver esse valor, o relatório para com erro em vez de corrigir o documento
+errado. `revisao-br-doc.csv` é a planilha da revisão de 50 documentos (25 CNH e 25 RG do teste),
+com a decisão de cada divergência; `scripts/fase3_revisao.py` sorteia a amostra e aplica as
+aceitas. A revisão e as decisões foram feitas por um só revisor (o Claude, conferindo cada imagem),
+sem segunda revisão humana: 13 das 16 divergências foram aceitas. Os dados de CNH e RG são fictícios segundo a fonte (BID Dataset).
+
 Documentos privados (ex.: NF-e reais) ficam em `data/private/`, também ignorado pelo git;
 publique só resultados agregados.
 
@@ -25,5 +36,5 @@ Cuidados antes de usar ou publicar qualquer coisa:
    `docs/decisao-semana-1.md`.
 2. **Cópias aumentadas.** As 1.218 linhas incluem augmentations; a avaliação usa só as imagens
    originais.
-3. **Qualidade do gabarito.** As anotações foram geradas com LLM e revisadas à mão. Revisar uma
-   amostra de 50 documentos e reportar a taxa de erro do gabarito.
+3. **Qualidade do gabarito.** As anotações foram geradas com LLM e revisadas à mão. A fase 3
+   revisou uma amostra de 50 documentos; a taxa de erro está em `docs/fase-3.md`.

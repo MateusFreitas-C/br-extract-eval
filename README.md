@@ -10,7 +10,7 @@ custo e latência por documento, e um modo de regressão para CI.
 | --- | --- | --- |
 | 1 | Nota de decisão (ExtractBench, licença dos dados) | feito em 26/11/2026 |
 | 2 | Comparadores brasileiros e alinhamento de listas, com testes ([nota](docs/fase-2.md)) | feito em 02/12/2026 |
-| 3 | Runner com relatório por campo, custo e latência | pendente |
+| 3 | Runner com relatório por campo, custo e latência ([nota](docs/fase-3.md)) | feito em 03/12/2026 |
 | 4 | Ranking de 3–4 modelos e modo de regressão | pendente |
 | 5 | Versão 0.1.0 no PyPI e post | pendente |
 
@@ -55,6 +55,20 @@ resultado.fields["data_emissao"]  # FieldResult(outcome, kind, detail)
 resultado.lists["itens"]  # precisão, revocação, F1, pares, omitidos, inventados
 ```
 
+### Rodar um modelo e gerar o relatório
+
+```bash
+br-extract-eval run --model qwen-hf --dataset br-doc --split test   # grava em outputs/br-doc-test/qwen-hf/
+br-extract-eval report outputs/br-doc-test/qwen-hf                  # report.md e report.json
+```
+
+`run` grava a saída, a latência, os tokens e o custo de cada documento, e retoma de onde parou
+(`--retry-errors` refaz só os que falharam). `report` relê o gabarito, aplica as correções
+revisadas de `data/corrections/`, passa os campos para nomes canônicos (`nome_completo` e
+`titular` viram `nome`) e mostra, por tipo de documento e por campo, o acerto com IC 95% por
+bootstrap, os erros de leitura separados dos de estrutura, e o custo por mil documentos com a data
+do preço. Exemplo: [Qwen3-VL-8B no teste do br-doc](results/br-doc-test/qwen-hf/report.md).
+
 ## Modelos
 
 Qualquer modelo entra por configuração. Copie `models.example.toml` para `models.toml` e
@@ -65,6 +79,8 @@ Qualquer modelo entra por configuração. Copie `models.example.toml` para `mode
 provider = "huggingface"            # huggingface | openai | gemini | local
 model = "Qwen/Qwen2.5-VL-7B-Instruct"
 api_key_env = "HF_TOKEN"            # nome da variável, nunca a chave
+price_per_mtok = { input = 0.25, output = 0.75 }   # US$ por milhão de tokens (opcional)
+price_date = 2026-12-03                            # quando o preço foi conferido
 ```
 
 `local` aceita qualquer servidor compatível com a API da OpenAI (Ollama, vLLM, LM Studio) via

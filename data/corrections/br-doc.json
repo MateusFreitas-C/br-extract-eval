@@ -1,0 +1,95 @@
+{
+  "corrections": [
+    {
+      "doc_id": "test-0000",
+      "field": "data_validade",
+      "before": "2007-06-20",
+      "after": "1995-08-19",
+      "reason": "Gabarito traz a data da 1a habilitacao (20/06/2007); o campo VALIDADE impresso e 19/08/1995."
+    },
+    {
+      "doc_id": "test-0004",
+      "field": "filiacao_mae",
+      "before": "SERIKAWA ZAMBOM NACANO",
+      "after": "SERIKAWA ZAMBOM NACANO OLIVEIRA",
+      "reason": "Falta o sobrenome OLIVEIRA, impresso na linha seguinte do nome da mae na FILIACAO."
+    },
+    {
+      "doc_id": "test-0012",
+      "field": "data_expedicao",
+      "before": "2001-12-16",
+      "after": "1951-05-12",
+      "reason": "Gabarito usa a DATA DE NASCIMENTO (16/12/2001); DATA DE EXPEDIÇÃO impressa é 12/05/1951"
+    },
+    {
+      "doc_id": "test-0012",
+      "field": "data_nascimento",
+      "before": "1951-05-12",
+      "after": "2001-12-16",
+      "reason": "Gabarito usa a DATA DE EXPEDIÇÃO (12/05/1951); DATA DE NASCIMENTO impressa é 16/12/2001"
+    },
+    {
+      "doc_id": "test-0016",
+      "field": "naturalidade",
+      "before": "CAROEBE-RR",
+      "after": "ITU-SP",
+      "reason": "NATURALIDADE impressa é ITU-SP; CAROEBE-RR aparece em outra linha, fora do rótulo"
+    },
+    {
+      "doc_id": "test-0023",
+      "field": "naturalidade",
+      "before": "SURICITA-MG",
+      "after": "SERICITA-MG",
+      "reason": "Letra trocada: documento traz SERICITA-MG"
+    },
+    {
+      "doc_id": "test-0025",
+      "field": "registro_geral",
+      "before": "NH 20",
+      "after": "43.166.260-5",
+      "reason": "Gabarito traz o código NH do rodapé; REGISTRO GERAL impresso é 43.166.260-5"
+    },
+    {
+      "doc_id": "test-0028",
+      "field": "naturalidade",
+      "before": "RAFAEL FERNANDES-RN",
+      "after": "TURNIS FIOLO CASSAR",
+      "reason": "Sob o rótulo NATURALIDADE está impresso TURNIS FIOLO CASSAR (o gerador de dados fictícios pôs um nome ali). RAFAEL FERNANDES-RN está sob DOC. ORIGEM, mesmo layout do test-0075, em que o próprio gabarito trata a cidade sob DOC. ORIGEM como doc_origem."
+    },
+    {
+      "doc_id": "test-0036",
+      "field": "nome_completo",
+      "before": "HIME SYLVESTRE EIRYO",
+      "after": "HIME SYLVESTRE EIRYO MELO",
+      "reason": "Nome continua na linha de baixo (\"MELO\"), mesmo layout de quebra do test-0041 (\"DA CUNHA\"); gabarito omite o último sobrenome"
+    },
+    {
+      "doc_id": "test-0059",
+      "field": "data_nascimento",
+      "before": "",
+      "after": "2013-08-27",
+      "reason": "Gabarito vazio; DATA NASCIMENTO 27/08/2013 visível no documento"
+    },
+    {
+      "doc_id": "test-0068",
+      "field": "filiacao_mae",
+      "before": "HOLOVKO GUEDIS BRENTA",
+      "after": "HOLOVKO GUEDIS BRENTA MARTINS",
+      "reason": "Falta o sobrenome MARTINS, impresso na linha de continuação do nome da mãe na FILIAÇÃO"
+    },
+    {
+      "doc_id": "test-0078",
+      "field": "data_expedicao",
+      "before": "1987-05-09",
+      "after": "2010-09-19",
+      "reason": "Datas trocadas: gabarito traz a data de nascimento (09/05/19..); DATA DE EXPEDIÇÃO mostra 19/09/201x (último dígito cortado na borda; completado pelo outro campo do gabarito)"
+    },
+    {
+      "doc_id": "test-0078",
+      "field": "data_nascimento",
+      "before": "2010-09-19",
+      "after": "1987-05-09",
+      "reason": "Datas trocadas: gabarito traz a data de expedição (19/09/201x); DATA DE NASCIMENTO mostra 09/05/19.. (fim cortado na borda; ano completado pelo outro campo do gabarito)"
+    }
+  ]
+}

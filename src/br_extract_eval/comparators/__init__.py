@@ -24,7 +24,7 @@ from difflib import SequenceMatcher
 from enum import StrEnum
 from typing import Any
 
-from . import chave_nfe, cnpj, cpf, data, moeda
+from . import chave_nfe, cnpj, cpf, data, moeda, nif
 from ._digits import only_digits
 
 
@@ -124,6 +124,7 @@ KINDS: dict[str, Kind] = {
     "cnpj": Kind(cnpj.equals, _diag_dv(cnpj.is_valid)),
     "cpf_cnpj": Kind(_cpf_cnpj, _diag_dv(_cpf_cnpj_valid)),
     "chave_nfe": Kind(chave_nfe.equals, _diag_dv(chave_nfe.is_valid)),
+    "nif": Kind(nif.equals, _diag_dv(nif.is_valid)),
     "data": Kind(data.equals, _diag_data),
     "moeda": Kind(moeda.equals, _diag_parse(moeda.parse)),
     "quantidade": Kind(moeda.equals_quantidade, _diag_parse(moeda.parse_quantidade)),

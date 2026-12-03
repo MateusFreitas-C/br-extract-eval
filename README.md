@@ -6,7 +6,7 @@ custo e latência por documento, e um modo de regressão para CI.
 
 ## Status
 
-| Semana | Entrega | Status |
+| Fase | Entrega | Status |
 | --- | --- | --- |
 | 1 | Nota de decisão (ExtractBench, licença dos dados) | feito em 26/11/2026 |
 | 2 | Comparadores brasileiros e alinhamento de listas, com testes ([nota](docs/fase-2.md)) | feito em 02/12/2026 |

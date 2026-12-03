@@ -1,0 +1,17 @@
+doc_id,campo,gabarito,proposto,confianca,motivo,decisao
+test-0000,data_validade,2007-06-20,1995-08-19,alta,Gabarito traz a data da 1a habilitacao (20/06/2007); o campo VALIDADE impresso e 19/08/1995.,sim
+test-0004,filiacao_mae,SERIKAWA ZAMBOM NACANO,SERIKAWA ZAMBOM NACANO OLIVEIRA,alta,"Falta o sobrenome OLIVEIRA, impresso na linha seguinte do nome da mae na FILIACAO.",sim
+test-0009,filiacao_mae,MADALENA SALVIN MENDES,YAKUSHIJIN COLETA ABRAMOVI RODRIGUES,media,"Possível troca pai/mãe: a FILIAÇÃO não rotula pai e mãe, e nos outros documentos da amostra o gabarito trata a 1ª linha como pai. Recusada: a 1ª linha começa por MADALENA, nome feminino, então o gabarito tem base; a imagem não prova o erro.",nao
+test-0009,filiacao_pai,YAKUSHIJIN COLETA ABRAMOVI RODRIGUES,MADALENA SALVIN MENDES,media,Par da linha anterior (troca pai/mãe). Recusada pelo mesmo motivo: a imagem não prova o erro.,nao
+test-0059,data_nascimento,,2013-08-27,alta,Gabarito vazio; DATA NASCIMENTO 27/08/2013 visível no documento,sim
+test-0068,filiacao_mae,HOLOVKO GUEDIS BRENTA,HOLOVKO GUEDIS BRENTA MARTINS,alta,"Falta o sobrenome MARTINS, impresso na linha de continuação do nome da mãe na FILIAÇÃO",sim
+test-0012,data_expedicao,2001-12-16,1951-05-12,alta,Gabarito usa a DATA DE NASCIMENTO (16/12/2001); DATA DE EXPEDIÇÃO impressa é 12/05/1951,sim
+test-0012,data_nascimento,1951-05-12,2001-12-16,alta,Gabarito usa a DATA DE EXPEDIÇÃO (12/05/1951); DATA DE NASCIMENTO impressa é 16/12/2001,sim
+test-0016,naturalidade,CAROEBE-RR,ITU-SP,alta,"NATURALIDADE impressa é ITU-SP; CAROEBE-RR aparece em outra linha, fora do rótulo",sim
+test-0023,naturalidade,SURICITA-MG,SERICITA-MG,alta,Letra trocada: documento traz SERICITA-MG,sim
+test-0025,registro_geral,NH 20,43.166.260-5,alta,Gabarito traz o código NH do rodapé; REGISTRO GERAL impresso é 43.166.260-5,sim
+test-0028,naturalidade,RAFAEL FERNANDES-RN,TURNIS FIOLO CASSAR,media,"Sob o rótulo NATURALIDADE está impresso TURNIS FIOLO CASSAR (o gerador de dados fictícios pôs um nome ali). RAFAEL FERNANDES-RN está sob DOC. ORIGEM, mesmo layout do test-0075, em que o próprio gabarito trata a cidade sob DOC. ORIGEM como doc_origem.",sim
+test-0036,nome_completo,HIME SYLVESTRE EIRYO,HIME SYLVESTRE EIRYO MELO,alta,"Nome continua na linha de baixo (""MELO""), mesmo layout de quebra do test-0041 (""DA CUNHA""); gabarito omite o último sobrenome",sim
+test-0075,doc_origem,AMPARO-PB,C.NAS=234 LV=460 FL=331 AMPARO-PB,baixa,"O gabarito omite a linha C.NAS=234 LV=460 FL=331, legível. Recusada: o dataset anota DOC. ORIGEM de três jeitos (só C.NAS, só a cidade, os dois), e corrigir um documento não resolve a convenção; o campo fica como anotação ambígua.",nao
+test-0078,data_expedicao,1987-05-09,2010-09-19,alta,Datas trocadas: gabarito traz a data de nascimento (09/05/19..); DATA DE EXPEDIÇÃO mostra 19/09/201x (último dígito cortado na borda; completado pelo outro campo do gabarito),sim
+test-0078,data_nascimento,2010-09-19,1987-05-09,alta,Datas trocadas: gabarito traz a data de expedição (19/09/201x); DATA DE NASCIMENTO mostra 09/05/19.. (fim cortado na borda; ano completado pelo outro campo do gabarito),sim

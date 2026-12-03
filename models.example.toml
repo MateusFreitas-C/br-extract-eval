@@ -6,6 +6,9 @@
 provider = "huggingface"
 model = "Qwen/Qwen3-VL-8B-Instruct"
 api_key_env = "HF_TOKEN"
+# hf_provider = "together"             # fixe o provedor quando houver mais de um; o preço é por provedor
+price_per_mtok = { input = 0.25, output = 0.75 }  # US$ por milhão de tokens
+price_date = 2026-12-03                 # quando o preço foi conferido (vai para o relatório)
 # hf_bill_to = "minha-org"             # cobra a organização em vez do usuário
 
 [models.qwen-local]

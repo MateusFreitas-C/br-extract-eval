@@ -35,3 +35,12 @@ def test_chave_nfe():
 @pytest.mark.parametrize("mod", [cpf, cnpj, chave_nfe])
 def test_equals_rejects_empty(mod):
     assert not mod.equals("", "")
+
+
+def test_nif_portugues():
+    from br_extract_eval.comparators import compare, nif
+
+    assert nif.is_valid("508799589") and nif.is_valid("PT508799589")
+    assert not nif.is_valid("508799588") and not nif.is_valid("50879958")
+    assert compare("nif", "502607300", "NIF502607300").detail == "so_formato"
+    assert compare("nif", "500077568", "500077569").detail == "dv_invalido"

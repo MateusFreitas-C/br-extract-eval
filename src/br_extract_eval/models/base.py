@@ -8,10 +8,11 @@ from typing import Any, Protocol, runtime_checkable
 
 @dataclass(frozen=True)
 class Price:
-    """Preço em dólares por milhão de tokens."""
+    """Preço em dólares por milhão de tokens, com a data em que foi conferido."""
 
     input: float
     output: float
+    date: str | None = None
 
     def cost(self, input_tokens: int | None, output_tokens: int | None) -> float | None:
         if input_tokens is None or output_tokens is None:

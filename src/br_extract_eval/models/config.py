@@ -10,7 +10,7 @@ from typing import Any
 from .base import ExtractionModel, ModelConfig, Price
 from .registry import get_provider
 
-_KNOWN_KEYS = {"provider", "model", "api_key_env", "base_url", "price_per_mtok"}
+_KNOWN_KEYS = {"provider", "model", "api_key_env", "base_url", "price_per_mtok", "price_date"}
 
 
 class ConfigError(ValueError):
@@ -38,7 +38,11 @@ def _parse(name: str, block: dict[str, Any]) -> ModelConfig:
     price = None
     if (p := block.get("price_per_mtok")) is not None:
         try:
-            price = Price(input=float(p["input"]), output=float(p["output"]))
+            price = Price(
+                input=float(p["input"]),
+                output=float(p["output"]),
+                date=str(block["price_date"]) if "price_date" in block else None,
+            )
         except (KeyError, TypeError, ValueError) as e:
             raise ConfigError(
                 f"Modelo {name!r}: price_per_mtok precisa de 'input' e 'output' numéricos."

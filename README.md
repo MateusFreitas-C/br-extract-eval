@@ -11,8 +11,8 @@ custo e latência por documento, e um modo de regressão para CI.
 | 1 | Nota de decisão (ExtractBench, licença dos dados) | feito em 26/11/2026 |
 | 2 | Comparadores brasileiros e alinhamento de listas, com testes ([nota](docs/fase-2.md)) | feito em 02/12/2026 |
 | 3 | Runner com relatório por campo, custo e latência ([nota](docs/fase-3.md)) | feito em 03/12/2026 |
-| 4 | Ranking de 3–4 modelos e modo de regressão | pendente |
-| 5 | Versão 0.1.0 no PyPI e post | pendente |
+| 4 | Ranking de 3 modelos e modo de regressão ([nota](docs/fase-4.md), [ranking](results/br-doc-test/ranking.md)) | feito em 08/12/2026 |
+| 5 | Carregador genérico de documentos, versão 0.1.0 no PyPI e post | pendente |
 
 ## Escopo
 
@@ -68,6 +68,36 @@ revisadas de `data/corrections/`, passa os campos para nomes canônicos (`nome_c
 `titular` viram `nome`) e mostra, por tipo de documento e por campo, o acerto com IC 95% por
 bootstrap, os erros de leitura separados dos de estrutura, e o custo por mil documentos com a data
 do preço. Exemplo: [Qwen3-VL-8B no teste do br-doc](results/br-doc-test/qwen-hf/report.md).
+
+### Comparar modelos
+
+```bash
+br-extract-eval rank results/br-doc-test/qwen-hf results/br-doc-test/qwen-hf-235b \
+    results/br-doc-test/gemma-hf --out results/br-doc-test
+```
+
+O ranking compara os modelos nos mesmos documentos: acerto geral, por tipo e por campo, custo e
+latência, e a diferença para o primeiro com IC 95% pareado. Uma diferença dentro do ruído aparece
+como empate. Resultado atual: [ranking no teste do br-doc](results/br-doc-test/ranking.md).
+
+### Usar no CI (modo de regressão)
+
+```bash
+br-extract-eval regress results/br-doc-test/qwen-hf outputs/br-doc-test/qwen-hf --max-drop 0.02
+```
+
+Compara uma rodada nova (outro prompt, outra versão do modelo, outro pós-processamento) com um
+baseline versionado, documento a documento. Um campo, um tipo de documento ou o total **regride**
+quando o acerto cai mais que `--max-drop` **e** o IC 95% pareado da diferença fica todo abaixo de
+zero: a variação normal entre duas rodadas do mesmo modelo não derruba o CI. `--ignore-ci` usa só o
+limite. Código de saída: 0 sem regressão, 1 com regressão, 2 rodadas não comparáveis (dataset,
+correções do gabarito ou documentos diferentes). Exemplo de job:
+
+```yaml
+- run: br-extract-eval run --model meu-modelo --dataset br-doc --split test
+- run: br-extract-eval report outputs/br-doc-test/meu-modelo
+- run: br-extract-eval regress results/br-doc-test/meu-modelo outputs/br-doc-test/meu-modelo --out regress
+```
 
 ## Modelos
 

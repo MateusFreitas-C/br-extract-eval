@@ -13,7 +13,7 @@ def test_cli_help(capsys):
         main(["--help"])
     assert exc.value.code == 0
     out = capsys.readouterr().out
-    for cmd in ("models", "run", "report", "regress"):
+    for cmd in ("models", "run", "report", "regress", "rank"):
         assert cmd in out
 
 

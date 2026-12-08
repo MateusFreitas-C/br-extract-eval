@@ -25,7 +25,7 @@ def write(tmp_path, text):
 
 def test_example_file_parses():
     configs = load_configs(EXAMPLE)
-    assert set(configs) == {"qwen-hf", "qwen-local", "gpt", "gemini"}
+    assert set(configs) == {"qwen-hf", "qwen-hf-235b", "gemma-hf", "qwen-local", "gpt", "gemini"}
     assert configs["gpt"].price.cost(1_000_000, 1_000_000) == pytest.approx(2.0)
     assert configs["qwen-local"].base_url.startswith("http://localhost")
 

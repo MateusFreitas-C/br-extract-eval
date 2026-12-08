@@ -1,0 +1,1935 @@
+{
+  "meta": {
+    "model": {
+      "name": "gemma-hf",
+      "provider": "huggingface",
+      "model": "google/gemma-4-31B-it",
+      "base_url": null,
+      "options": {
+        "hf_provider": "deepinfra",
+        "max_tokens": 6000
+      },
+      "price_per_mtok": {
+        "input": 0.2,
+        "output": 0.4
+      },
+      "price_date": "2026-12-08"
+    },
+    "dataset": {
+      "name": "br-doc",
+      "split": "test",
+      "file": "test-00000-of-00001.parquet",
+      "sha256": "72bee16c326dd68992059abaf90889536882d67f54591ee2397f85121fd521fe"
+    },
+    "n_docs": 81,
+    "n_records": 81,
+    "prompt_sha256": "29803afa338503361202d1060a9280a576e78bfd78267e16ea322cc33a85896c",
+    "corrections": {
+      "file": "br-doc.json",
+      "sha256": "95ef047bff597f4b69ee48fab1579ef28ed26a2e5462e6ecc17fb5abd9234495",
+      "applied": 13
+    },
+    "bootstrap": {
+      "n_boot": 1000,
+      "seed": 20261202,
+      "level": 0.95,
+      "unit": "documento"
+    },
+    "generated_at": "2026-12-08T17:24:01+00:00",
+    "package_version": "0.0.1"
+  },
+  "overall": {
+    "n_docs": 81,
+    "n_fields": 571,
+    "correct": 491,
+    "accuracy": 0.8598949211908932,
+    "ci95": [
+      0.8313168165620227,
+      0.8883206368032114
+    ],
+    "docs_all_correct": 35,
+    "outcomes": {
+      "correto": 491,
+      "errado": 67,
+      "omitido": 5,
+      "inventado": 8
+    },
+    "errors": {
+      "leitura": 50,
+      "estrutura": 30
+    },
+    "correct_format_only": 36
+  },
+  "by_type": {
+    "cnh": {
+      "n_docs": 27,
+      "n_fields": 209,
+      "correct": 194,
+      "accuracy": 0.9282296650717703,
+      "ci95": [
+        0.8899521531100478,
+        0.9617224880382775
+      ],
+      "docs_all_correct": 16,
+      "outcomes": {
+        "correto": 194,
+        "errado": 10,
+        "inventado": 5
+      },
+      "errors": {
+        "leitura": 7,
+        "estrutura": 8
+      },
+      "correct_format_only": 0,
+      "fields": {
+        "categoria_habilitacao": {
+          "kind": "enum",
+          "n": 27,
+          "correct": 27,
+          "accuracy": 1.0,
+          "ci95": [
+            1.0,
+            1.0
+          ],
+          "outcomes": {
+            "correto": 27
+          },
+          "details": {},
+          "errors": {}
+        },
+        "cpf": {
+          "kind": "cpf",
+          "n": 27,
+          "correct": 27,
+          "accuracy": 1.0,
+          "ci95": [
+            1.0,
+            1.0
+          ],
+          "outcomes": {
+            "correto": 27
+          },
+          "details": {},
+          "errors": {}
+        },
+        "data_nascimento": {
+          "kind": "data",
+          "n": 27,
+          "correct": 27,
+          "accuracy": 1.0,
+          "ci95": [
+            1.0,
+            1.0
+          ],
+          "outcomes": {
+            "correto": 27
+          },
+          "details": {},
+          "errors": {}
+        },
+        "nome": {
+          "kind": "texto",
+          "n": 27,
+          "correct": 25,
+          "accuracy": 0.9259259259259259,
+          "ci95": [
+            0.8148148148148148,
+            1.0
+          ],
+          "outcomes": {
+            "correto": 25,
+            "errado": 2
+          },
+          "details": {},
+          "errors": {
+            "leitura": 2
+          }
+        },
+        "data_emissao": {
+          "kind": "data",
+          "n": 19,
+          "correct": 16,
+          "accuracy": 0.8421052631578947,
+          "ci95": [
+            0.6842105263157895,
+            1.0
+          ],
+          "outcomes": {
+            "correto": 16,
+            "inventado": 3
+          },
+          "details": {},
+          "errors": {
+            "estrutura": 3
+          }
+        },
+        "num_registro": {
+          "kind": "identificador",
+          "n": 19,
+          "correct": 19,
+          "accuracy": 1.0,
+          "ci95": [
+            1.0,
+            1.0
+          ],
+          "outcomes": {
+            "correto": 19
+          },
+          "details": {},
+          "errors": {}
+        },
+        "data_validade": {
+          "kind": "data",
+          "n": 16,
+          "correct": 16,
+          "accuracy": 1.0,
+          "ci95": [
+            1.0,
+            1.0
+          ],
+          "outcomes": {
+            "correto": 16
+          },
+          "details": {},
+          "errors": {}
+        },
+        "data_1a_habilitacao": {
+          "kind": "data",
+          "n": 14,
+          "correct": 14,
+          "accuracy": 1.0,
+          "ci95": [
+            1.0,
+            1.0
+          ],
+          "outcomes": {
+            "correto": 14
+          },
+          "details": {},
+          "errors": {}
+        },
+        "filiacao_mae": {
+          "kind": "texto",
+          "n": 11,
+          "correct": 5,
+          "accuracy": 0.45454545454545453,
+          "ci95": [
+            0.18181818181818182,
+            0.7272727272727273
+          ],
+          "outcomes": {
+            "errado": 6,
+            "correto": 5
+          },
+          "details": {
+            "errado:campo_trocado": 2
+          },
+          "errors": {
+            "estrutura": 2,
+            "leitura": 4
+          }
+        },
+        "doc_identidade": {
+          "kind": "identificador",
+          "n": 8,
+          "correct": 8,
+          "accuracy": 1.0,
+          "ci95": [
+            1.0,
+            1.0
+          ],
+          "outcomes": {
+            "correto": 8
+          },
+          "details": {},
+          "errors": {}
+        },
+        "local_emissao": {
+          "kind": "texto",
+          "n": 8,
+          "correct": 6,
+          "accuracy": 0.75,
+          "ci95": [
+            0.375,
+            1.0
+          ],
+          "outcomes": {
+            "correto": 6,
+            "inventado": 2
+          },
+          "details": {},
+          "errors": {
+            "estrutura": 2
+          }
+        },
+        "filiacao_pai": {
+          "kind": "texto",
+          "n": 6,
+          "correct": 4,
+          "accuracy": 0.6666666666666666,
+          "ci95": [
+            0.3333333333333333,
+            1.0
+          ],
+          "outcomes": {
+            "errado": 2,
+            "correto": 4
+          },
+          "details": {
+            "errado:campo_trocado": 1
+          },
+          "errors": {
+            "leitura": 1,
+            "estrutura": 1
+          }
+        }
+      }
+    },
+    "invoice": {
+      "n_docs": 27,
+      "n_fields": 162,
+      "correct": 128,
+      "accuracy": 0.7901234567901234,
+      "ci95": [
+        0.7243481595092024,
+        0.8528024772850819
+      ],
+      "docs_all_correct": 9,
+      "outcomes": {
+        "correto": 128,
+        "errado": 28,
+        "omitido": 4,
+        "inventado": 2
+      },
+      "errors": {
+        "leitura": 28,
+        "estrutura": 6
+      },
+      "correct_format_only": 33,
+      "fields": {
+        "data_emissao": {
+          "kind": "data",
+          "n": 27,
+          "correct": 26,
+          "accuracy": 0.9629629629629629,
+          "ci95": [
+            0.8888888888888888,
+            1.0
+          ],
+          "outcomes": {
+            "correto": 26,
+            "errado": 1
+          },
+          "details": {
+            "correto:so_formato": 4
+          },
+          "errors": {
+            "leitura": 1
+          }
+        },
+        "emissor": {
+          "kind": "texto",
+          "n": 27,
+          "correct": 14,
+          "accuracy": 0.5185185185185185,
+          "ci95": [
+            0.3333333333333333,
+            0.7037037037037037
+          ],
+          "outcomes": {
+            "correto": 14,
+            "errado": 13
+          },
+          "details": {
+            "correto:so_formato": 13
+          },
+          "errors": {
+            "leitura": 13
+          }
+        },
+        "total": {
+          "kind": "moeda",
+          "n": 27,
+          "correct": 27,
+          "accuracy": 1.0,
+          "ci95": [
+            1.0,
+            1.0
+          ],
+          "outcomes": {
+            "correto": 27
+          },
+          "details": {},
+          "errors": {}
+        },
+        "numero": {
+          "kind": "identificador",
+          "n": 22,
+          "correct": 14,
+          "accuracy": 0.6363636363636364,
+          "ci95": [
+            0.45454545454545453,
+            0.8193181818181808
+          ],
+          "outcomes": {
+            "correto": 14,
+            "errado": 8
+          },
+          "details": {
+            "correto:so_formato": 1
+          },
+          "errors": {
+            "leitura": 8
+          }
+        },
+        "imposto": {
+          "kind": "moeda",
+          "n": 19,
+          "correct": 17,
+          "accuracy": 0.8947368421052632,
+          "ci95": [
+            0.7368421052631579,
+            1.0
+          ],
+          "outcomes": {
+            "correto": 17,
+            "errado": 2
+          },
+          "details": {},
+          "errors": {
+            "leitura": 2
+          }
+        },
+        "endereco": {
+          "kind": "texto",
+          "n": 18,
+          "correct": 15,
+          "accuracy": 0.8333333333333334,
+          "ci95": [
+            0.6666666666666666,
+            1.0
+          ],
+          "outcomes": {
+            "correto": 15,
+            "errado": 1,
+            "inventado": 2
+          },
+          "details": {
+            "correto:so_formato": 15
+          },
+          "errors": {
+            "leitura": 1,
+            "estrutura": 2
+          }
+        },
+        "nif_comprador": {
+          "kind": "nif",
+          "n": 11,
+          "correct": 7,
+          "accuracy": 0.6363636363636364,
+          "ci95": [
+            0.36363636363636365,
+            0.9090909090909091
+          ],
+          "outcomes": {
+            "correto": 7,
+            "omitido": 4
+          },
+          "details": {},
+          "errors": {
+            "estrutura": 4
+          }
+        },
+        "nif_emitente": {
+          "kind": "nif",
+          "n": 11,
+          "correct": 8,
+          "accuracy": 0.7272727272727273,
+          "ci95": [
+            0.45454545454545453,
+            1.0
+          ],
+          "outcomes": {
+            "correto": 8,
+            "errado": 3
+          },
+          "details": {
+            "errado:dv_invalido": 1
+          },
+          "errors": {
+            "leitura": 3
+          }
+        }
+      }
+    },
+    "rg": {
+      "n_docs": 27,
+      "n_fields": 200,
+      "correct": 169,
+      "accuracy": 0.845,
+      "ci95": [
+        0.7924482727189864,
+        0.9014797468031344
+      ],
+      "docs_all_correct": 10,
+      "outcomes": {
+        "correto": 169,
+        "errado": 29,
+        "inventado": 1,
+        "omitido": 1
+      },
+      "errors": {
+        "leitura": 15,
+        "estrutura": 16
+      },
+      "correct_format_only": 3,
+      "fields": {
+        "cpf": {
+          "kind": "cpf",
+          "n": 27,
+          "correct": 26,
+          "accuracy": 0.9629629629629629,
+          "ci95": [
+            0.8888888888888888,
+            1.0
+          ],
+          "outcomes": {
+            "correto": 26,
+            "errado": 1
+          },
+          "details": {
+            "errado:dv_invalido": 1
+          },
+          "errors": {
+            "leitura": 1
+          }
+        },
+        "data_expedicao": {
+          "kind": "data",
+          "n": 27,
+          "correct": 26,
+          "accuracy": 0.9629629629629629,
+          "ci95": [
+            0.8888888888888888,
+            1.0
+          ],
+          "outcomes": {
+            "correto": 26,
+            "errado": 1
+          },
+          "details": {},
+          "errors": {
+            "leitura": 1
+          }
+        },
+        "nome": {
+          "kind": "texto",
+          "n": 27,
+          "correct": 25,
+          "accuracy": 0.9259259259259259,
+          "ci95": [
+            0.8148148148148148,
+            1.0
+          ],
+          "outcomes": {
+            "correto": 25,
+            "errado": 2
+          },
+          "details": {
+            "errado:campo_trocado": 1
+          },
+          "errors": {
+            "leitura": 1,
+            "estrutura": 1
+          }
+        },
+        "registro_geral": {
+          "kind": "identificador",
+          "n": 27,
+          "correct": 27,
+          "accuracy": 1.0,
+          "ci95": [
+            1.0,
+            1.0
+          ],
+          "outcomes": {
+            "correto": 27
+          },
+          "details": {},
+          "errors": {}
+        },
+        "naturalidade": {
+          "kind": "texto",
+          "n": 23,
+          "correct": 22,
+          "accuracy": 0.9565217391304348,
+          "ci95": [
+            0.8695652173913043,
+            1.0
+          ],
+          "outcomes": {
+            "correto": 22,
+            "errado": 1
+          },
+          "details": {
+            "correto:so_formato": 2
+          },
+          "errors": {
+            "leitura": 1
+          }
+        },
+        "data_nascimento": {
+          "kind": "data",
+          "n": 21,
+          "correct": 19,
+          "accuracy": 0.9047619047619048,
+          "ci95": [
+            0.7619047619047619,
+            1.0
+          ],
+          "outcomes": {
+            "correto": 19,
+            "errado": 1,
+            "omitido": 1
+          },
+          "details": {},
+          "errors": {
+            "leitura": 1,
+            "estrutura": 1
+          }
+        },
+        "filiacao_mae": {
+          "kind": "texto",
+          "n": 13,
+          "correct": 7,
+          "accuracy": 0.5384615384615384,
+          "ci95": [
+            0.23076923076923078,
+            0.8461538461538461
+          ],
+          "outcomes": {
+            "errado": 6,
+            "correto": 7
+          },
+          "details": {
+            "errado:campo_trocado": 6
+          },
+          "errors": {
+            "estrutura": 6
+          }
+        },
+        "filiacao_pai": {
+          "kind": "texto",
+          "n": 13,
+          "correct": 6,
+          "accuracy": 0.46153846153846156,
+          "ci95": [
+            0.15384615384615385,
+            0.6942307692307674
+          ],
+          "outcomes": {
+            "errado": 7,
+            "correto": 6
+          },
+          "details": {
+            "errado:campo_trocado": 7
+          },
+          "errors": {
+            "estrutura": 7
+          }
+        },
+        "orgao_emissor": {
+          "kind": "texto",
+          "n": 13,
+          "correct": 6,
+          "accuracy": 0.46153846153846156,
+          "ci95": [
+            0.23076923076923078,
+            0.7692307692307693
+          ],
+          "outcomes": {
+            "correto": 6,
+            "errado": 6,
+            "inventado": 1
+          },
+          "details": {},
+          "errors": {
+            "leitura": 6,
+            "estrutura": 1
+          }
+        },
+        "doc_origem": {
+          "kind": "texto",
+          "n": 9,
+          "correct": 5,
+          "accuracy": 0.5555555555555556,
+          "ci95": [
+            0.2222222222222222,
+            0.8888888888888888
+          ],
+          "outcomes": {
+            "correto": 5,
+            "errado": 4
+          },
+          "details": {
+            "correto:so_formato": 1
+          },
+          "errors": {
+            "leitura": 4
+          }
+        }
+      }
+    }
+  },
+  "cost": {
+    "n_calls": 81,
+    "n_errors": 0,
+    "measured_on": [
+      "2026-12-08"
+    ],
+    "latency_s": {
+      "p50": 4.771098548000737,
+      "p95": 10.125276658996881,
+      "max": 23.73649916699651,
+      "mean": 5.753608073123438
+    },
+    "tokens_mean": {
+      "input": 813.2098765432099,
+      "output": 140.17283950617283
+    },
+    "cost_usd": {
+      "per_doc_mean": 0.00021871111111111113,
+      "total": 0.0177156,
+      "per_1000_docs": 0.21871111111111113,
+      "price_per_mtok": {
+        "input": 0.2,
+        "output": 0.4
+      },
+      "price_date": "2026-12-08"
+    }
+  },
+  "docs": [
+    {
+      "id": "test-0000",
+      "type": "cnh",
+      "fields": {
+        "nome": "correto",
+        "doc_identidade": "correto",
+        "cpf": "correto",
+        "data_nascimento": "correto",
+        "local_emissao": "correto",
+        "data_validade": "correto",
+        "categoria_habilitacao": "correto",
+        "data_emissao": "correto"
+      }
+    },
+    {
+      "id": "test-0001",
+      "type": "rg",
+      "fields": {
+        "nome": "correto",
+        "registro_geral": "correto",
+        "filiacao_pai": [
+          "errado",
+          "campo_trocado"
+        ],
+        "filiacao_mae": [
+          "errado",
+          "campo_trocado"
+        ],
+        "naturalidade": "correto",
+        "data_nascimento": "correto",
+        "cpf": "correto",
+        "data_expedicao": "correto"
+      }
+    },
+    {
+      "id": "test-0002",
+      "type": "cnh",
+      "fields": {
+        "nome": "correto",
+        "doc_identidade": "correto",
+        "cpf": "correto",
+        "data_nascimento": "correto",
+        "local_emissao": "correto",
+        "data_validade": "correto",
+        "categoria_habilitacao": "correto",
+        "data_emissao": "correto"
+      }
+    },
+    {
+      "id": "test-0003",
+      "type": "rg",
+      "fields": {
+        "nome": "correto",
+        "registro_geral": "correto",
+        "filiacao_pai": [
+          "errado",
+          "campo_trocado"
+        ],
+        "filiacao_mae": [
+          "errado",
+          "campo_trocado"
+        ],
+        "naturalidade": [
+          "correto",
+          "so_formato"
+        ],
+        "data_nascimento": "correto",
+        "cpf": [
+          "errado",
+          "dv_invalido"
+        ],
+        "data_expedicao": "correto"
+      }
+    },
+    {
+      "id": "test-0004",
+      "type": "cnh",
+      "fields": {
+        "nome": "correto",
+        "cpf": "correto",
+        "data_nascimento": "correto",
+        "filiacao_pai": "errado",
+        "filiacao_mae": [
+          "errado",
+          "campo_trocado"
+        ],
+        "categoria_habilitacao": "correto",
+        "num_registro": "correto",
+        "data_1a_habilitacao": "correto",
+        "data_emissao": "correto"
+      }
+    },
+    {
+      "id": "test-0005",
+      "type": "cnh",
+      "fields": {
+        "nome": "correto",
+        "cpf": "correto",
+        "data_nascimento": "correto",
+        "filiacao_pai": "correto",
+        "filiacao_mae": "correto",
+        "categoria_habilitacao": "correto",
+        "num_registro": "correto",
+        "data_1a_habilitacao": "correto",
+        "data_emissao": "correto"
+      }
+    },
+    {
+      "id": "test-0006",
+      "type": "invoice",
+      "fields": {
+        "emissor": [
+          "correto",
+          "so_formato"
+        ],
+        "data_emissao": "correto",
+        "endereco": [
+          "correto",
+          "so_formato"
+        ],
+        "total": "correto",
+        "numero": "correto",
+        "nif_comprador": "correto",
+        "imposto": "correto",
+        "nif_emitente": "correto"
+      }
+    },
+    {
+      "id": "test-0007",
+      "type": "cnh",
+      "fields": {
+        "nome": "correto",
+        "cpf": "correto",
+        "data_nascimento": "correto",
+        "categoria_habilitacao": "correto",
+        "num_registro": "correto",
+        "data_1a_habilitacao": "correto",
+        "data_validade": "correto"
+      }
+    },
+    {
+      "id": "test-0008",
+      "type": "invoice",
+      "fields": {
+        "emissor": "errado",
+        "data_emissao": [
+          "correto",
+          "so_formato"
+        ],
+        "endereco": [
+          "correto",
+          "so_formato"
+        ],
+        "total": "correto",
+        "numero": "errado",
+        "nif_comprador": "correto",
+        "imposto": "correto",
+        "nif_emitente": "correto"
+      }
+    },
+    {
+      "id": "test-0009",
+      "type": "cnh",
+      "fields": {
+        "nome": "correto",
+        "cpf": "correto",
+        "data_nascimento": "correto",
+        "filiacao_pai": "correto",
+        "filiacao_mae": "correto",
+        "categoria_habilitacao": "correto",
+        "num_registro": "correto",
+        "data_1a_habilitacao": "correto",
+        "data_emissao": "correto"
+      }
+    },
+    {
+      "id": "test-0010",
+      "type": "invoice",
+      "fields": {
+        "emissor": "errado",
+        "data_emissao": "correto",
+        "endereco": [
+          "correto",
+          "so_formato"
+        ],
+        "total": "correto",
+        "numero": "errado",
+        "nif_comprador": "omitido",
+        "imposto": "correto",
+        "nif_emitente": "correto"
+      }
+    },
+    {
+      "id": "test-0011",
+      "type": "rg",
+      "fields": {
+        "nome": "correto",
+        "registro_geral": "correto",
+        "data_nascimento": "errado",
+        "cpf": "correto",
+        "orgao_emissor": "correto",
+        "data_expedicao": "correto"
+      }
+    },
+    {
+      "id": "test-0012",
+      "type": "rg",
+      "fields": {
+        "nome": "correto",
+        "registro_geral": "correto",
+        "filiacao_pai": "correto",
+        "filiacao_mae": "correto",
+        "naturalidade": "correto",
+        "data_nascimento": "correto",
+        "cpf": "correto",
+        "data_expedicao": "correto"
+      }
+    },
+    {
+      "id": "test-0013",
+      "type": "invoice",
+      "fields": {
+        "emissor": "errado",
+        "data_emissao": "correto",
+        "total": "correto",
+        "numero": "correto",
+        "nif_comprador": "correto",
+        "nif_emitente": "errado"
+      }
+    },
+    {
+      "id": "test-0014",
+      "type": "cnh",
+      "fields": {
+        "nome": "correto",
+        "cpf": "correto",
+        "data_nascimento": "correto",
+        "filiacao_mae": "errado",
+        "categoria_habilitacao": "correto",
+        "num_registro": "correto",
+        "data_emissao": "correto"
+      }
+    },
+    {
+      "id": "test-0015",
+      "type": "invoice",
+      "fields": {
+        "emissor": "errado",
+        "data_emissao": "correto",
+        "endereco": "errado",
+        "total": "correto",
+        "numero": "errado",
+        "nif_comprador": "correto",
+        "imposto": "correto",
+        "nif_emitente": "correto"
+      }
+    },
+    {
+      "id": "test-0016",
+      "type": "rg",
+      "fields": {
+        "nome": "correto",
+        "registro_geral": "correto",
+        "filiacao_pai": "correto",
+        "filiacao_mae": "correto",
+        "naturalidade": "correto",
+        "data_nascimento": "correto",
+        "cpf": "correto",
+        "data_expedicao": "correto"
+      }
+    },
+    {
+      "id": "test-0017",
+      "type": "rg",
+      "fields": {
+        "nome": "correto",
+        "registro_geral": "correto",
+        "naturalidade": "correto",
+        "cpf": "correto",
+        "orgao_emissor": "errado",
+        "data_expedicao": "correto",
+        "doc_origem": "correto"
+      }
+    },
+    {
+      "id": "test-0018",
+      "type": "invoice",
+      "fields": {
+        "emissor": "errado",
+        "data_emissao": "correto",
+        "endereco": [
+          "correto",
+          "so_formato"
+        ],
+        "total": "correto",
+        "numero": "errado",
+        "imposto": "correto"
+      }
+    },
+    {
+      "id": "test-0019",
+      "type": "cnh",
+      "fields": {
+        "nome": "correto",
+        "cpf": "correto",
+        "data_nascimento": "correto",
+        "filiacao_mae": "errado",
+        "categoria_habilitacao": "correto",
+        "num_registro": "correto",
+        "data_emissao": "correto"
+      }
+    },
+    {
+      "id": "test-0020",
+      "type": "invoice",
+      "fields": {
+        "emissor": "errado",
+        "data_emissao": "errado",
+        "endereco": [
+          "correto",
+          "so_formato"
+        ],
+        "total": "correto"
+      }
+    },
+    {
+      "id": "test-0021",
+      "type": "cnh",
+      "fields": {
+        "nome": "correto",
+        "doc_identidade": "correto",
+        "cpf": "correto",
+        "data_nascimento": "correto",
+        "local_emissao": "correto",
+        "data_validade": "correto",
+        "categoria_habilitacao": "correto",
+        "data_emissao": "inventado"
+      }
+    },
+    {
+      "id": "test-0022",
+      "type": "cnh",
+      "fields": {
+        "nome": "correto",
+        "cpf": "correto",
+        "data_nascimento": "correto",
+        "categoria_habilitacao": "correto",
+        "num_registro": "correto",
+        "data_1a_habilitacao": "correto",
+        "data_validade": "correto"
+      }
+    },
+    {
+      "id": "test-0023",
+      "type": "rg",
+      "fields": {
+        "nome": "correto",
+        "registro_geral": "correto",
+        "filiacao_pai": [
+          "errado",
+          "campo_trocado"
+        ],
+        "filiacao_mae": [
+          "errado",
+          "campo_trocado"
+        ],
+        "naturalidade": "correto",
+        "data_nascimento": "correto",
+        "cpf": "correto",
+        "data_expedicao": "correto"
+      }
+    },
+    {
+      "id": "test-0024",
+      "type": "rg",
+      "fields": {
+        "nome": "correto",
+        "registro_geral": "correto",
+        "naturalidade": "correto",
+        "data_nascimento": "correto",
+        "cpf": "correto",
+        "data_expedicao": "correto"
+      }
+    },
+    {
+      "id": "test-0025",
+      "type": "rg",
+      "fields": {
+        "nome": "correto",
+        "registro_geral": "correto",
+        "data_nascimento": "correto",
+        "cpf": "correto",
+        "orgao_emissor": "inventado",
+        "data_expedicao": "correto"
+      }
+    },
+    {
+      "id": "test-0026",
+      "type": "cnh",
+      "fields": {
+        "nome": "errado",
+        "cpf": "correto",
+        "data_nascimento": "correto",
+        "filiacao_pai": "correto",
+        "filiacao_mae": "correto",
+        "categoria_habilitacao": "correto",
+        "num_registro": "correto",
+        "data_1a_habilitacao": "correto",
+        "data_emissao": "correto"
+      }
+    },
+    {
+      "id": "test-0027",
+      "type": "invoice",
+      "fields": {
+        "emissor": "errado",
+        "data_emissao": "correto",
+        "endereco": [
+          "correto",
+          "so_formato"
+        ],
+        "total": "correto",
+        "numero": "errado",
+        "nif_comprador": "correto",
+        "imposto": "correto",
+        "nif_emitente": "correto"
+      }
+    },
+    {
+      "id": "test-0028",
+      "type": "rg",
+      "fields": {
+        "nome": "correto",
+        "registro_geral": "correto",
+        "naturalidade": "correto",
+        "cpf": "correto",
+        "orgao_emissor": "correto",
+        "data_expedicao": "correto",
+        "doc_origem": "correto"
+      }
+    },
+    {
+      "id": "test-0029",
+      "type": "cnh",
+      "fields": {
+        "nome": "correto",
+        "cpf": "correto",
+        "data_nascimento": "correto",
+        "categoria_habilitacao": "correto",
+        "num_registro": "correto",
+        "data_1a_habilitacao": "correto",
+        "data_validade": "correto"
+      }
+    },
+    {
+      "id": "test-0030",
+      "type": "rg",
+      "fields": {
+        "nome": "correto",
+        "registro_geral": "correto",
+        "naturalidade": "correto",
+        "cpf": "correto",
+        "orgao_emissor": "errado",
+        "data_expedicao": "correto",
+        "doc_origem": "errado"
+      }
+    },
+    {
+      "id": "test-0031",
+      "type": "rg",
+      "fields": {
+        "nome": "correto",
+        "registro_geral": "correto",
+        "filiacao_pai": [
+          "errado",
+          "campo_trocado"
+        ],
+        "filiacao_mae": [
+          "errado",
+          "campo_trocado"
+        ],
+        "naturalidade": [
+          "correto",
+          "so_formato"
+        ],
+        "data_nascimento": "correto",
+        "cpf": "correto",
+        "data_expedicao": "correto"
+      }
+    },
+    {
+      "id": "test-0032",
+      "type": "invoice",
+      "fields": {
+        "emissor": "errado",
+        "data_emissao": [
+          "correto",
+          "so_formato"
+        ],
+        "total": "correto",
+        "numero": "correto",
+        "imposto": "correto"
+      }
+    },
+    {
+      "id": "test-0033",
+      "type": "rg",
+      "fields": {
+        "nome": "correto",
+        "registro_geral": "correto",
+        "data_nascimento": "correto",
+        "cpf": "correto",
+        "orgao_emissor": "errado",
+        "data_expedicao": "correto"
+      }
+    },
+    {
+      "id": "test-0034",
+      "type": "rg",
+      "fields": {
+        "nome": "correto",
+        "registro_geral": "correto",
+        "naturalidade": "correto",
+        "data_nascimento": "correto",
+        "cpf": "correto",
+        "data_expedicao": "correto"
+      }
+    },
+    {
+      "id": "test-0035",
+      "type": "invoice",
+      "fields": {
+        "emissor": [
+          "correto",
+          "so_formato"
+        ],
+        "data_emissao": "correto",
+        "endereco": [
+          "correto",
+          "so_formato"
+        ],
+        "total": "correto"
+      }
+    },
+    {
+      "id": "test-0036",
+      "type": "rg",
+      "fields": {
+        "nome": "correto",
+        "registro_geral": "correto",
+        "filiacao_pai": "correto",
+        "filiacao_mae": "correto",
+        "naturalidade": "correto",
+        "data_nascimento": "correto",
+        "cpf": "correto",
+        "data_expedicao": "correto"
+      }
+    },
+    {
+      "id": "test-0037",
+      "type": "cnh",
+      "fields": {
+        "nome": "correto",
+        "doc_identidade": "correto",
+        "cpf": "correto",
+        "data_nascimento": "correto",
+        "local_emissao": "correto",
+        "data_validade": "correto",
+        "categoria_habilitacao": "correto",
+        "data_emissao": "correto"
+      }
+    },
+    {
+      "id": "test-0038",
+      "type": "rg",
+      "fields": {
+        "nome": "correto",
+        "registro_geral": "correto",
+        "filiacao_pai": "correto",
+        "filiacao_mae": "correto",
+        "naturalidade": "correto",
+        "data_nascimento": "correto",
+        "cpf": "correto",
+        "orgao_emissor": "correto",
+        "data_expedicao": "correto",
+        "doc_origem": "errado"
+      }
+    },
+    {
+      "id": "test-0039",
+      "type": "rg",
+      "fields": {
+        "nome": "correto",
+        "registro_geral": "correto",
+        "data_nascimento": "correto",
+        "cpf": "correto",
+        "orgao_emissor": "correto",
+        "data_expedicao": "correto"
+      }
+    },
+    {
+      "id": "test-0040",
+      "type": "invoice",
+      "fields": {
+        "emissor": "errado",
+        "data_emissao": "correto",
+        "endereco": [
+          "correto",
+          "so_formato"
+        ],
+        "total": "correto"
+      }
+    },
+    {
+      "id": "test-0041",
+      "type": "rg",
+      "fields": {
+        "nome": "errado",
+        "registro_geral": "correto",
+        "naturalidade": "correto",
+        "data_nascimento": "correto",
+        "cpf": "correto",
+        "data_expedicao": "correto"
+      }
+    },
+    {
+      "id": "test-0042",
+      "type": "invoice",
+      "fields": {
+        "emissor": [
+          "correto",
+          "so_formato"
+        ],
+        "data_emissao": "correto",
+        "total": "correto",
+        "numero": "correto",
+        "imposto": "correto"
+      }
+    },
+    {
+      "id": "test-0043",
+      "type": "invoice",
+      "fields": {
+        "emissor": [
+          "correto",
+          "so_formato"
+        ],
+        "data_emissao": [
+          "correto",
+          "so_formato"
+        ],
+        "total": "correto",
+        "numero": "errado",
+        "imposto": "errado"
+      }
+    },
+    {
+      "id": "test-0044",
+      "type": "cnh",
+      "fields": {
+        "nome": "correto",
+        "doc_identidade": "correto",
+        "cpf": "correto",
+        "data_nascimento": "correto",
+        "local_emissao": "inventado",
+        "data_validade": "correto",
+        "categoria_habilitacao": "correto",
+        "data_emissao": "inventado"
+      }
+    },
+    {
+      "id": "test-0045",
+      "type": "cnh",
+      "fields": {
+        "nome": "correto",
+        "doc_identidade": "correto",
+        "cpf": "correto",
+        "data_nascimento": "correto",
+        "local_emissao": "correto",
+        "data_validade": "correto",
+        "categoria_habilitacao": "correto",
+        "data_emissao": "inventado"
+      }
+    },
+    {
+      "id": "test-0046",
+      "type": "cnh",
+      "fields": {
+        "nome": "correto",
+        "cpf": "correto",
+        "data_nascimento": "correto",
+        "categoria_habilitacao": "correto",
+        "num_registro": "correto",
+        "data_1a_habilitacao": "correto",
+        "data_validade": "correto"
+      }
+    },
+    {
+      "id": "test-0047",
+      "type": "invoice",
+      "fields": {
+        "emissor": [
+          "correto",
+          "so_formato"
+        ],
+        "data_emissao": "correto",
+        "total": "correto",
+        "numero": [
+          "correto",
+          "so_formato"
+        ],
+        "imposto": "correto"
+      }
+    },
+    {
+      "id": "test-0048",
+      "type": "cnh",
+      "fields": {
+        "nome": "correto",
+        "cpf": "correto",
+        "data_nascimento": "correto",
+        "categoria_habilitacao": "correto",
+        "num_registro": "correto",
+        "data_1a_habilitacao": "correto",
+        "data_validade": "correto"
+      }
+    },
+    {
+      "id": "test-0049",
+      "type": "invoice",
+      "fields": {
+        "emissor": "errado",
+        "data_emissao": "correto",
+        "endereco": [
+          "correto",
+          "so_formato"
+        ],
+        "total": "correto",
+        "numero": "correto",
+        "nif_comprador": "correto",
+        "imposto": "correto",
+        "nif_emitente": "correto"
+      }
+    },
+    {
+      "id": "test-0050",
+      "type": "cnh",
+      "fields": {
+        "nome": "correto",
+        "doc_identidade": "correto",
+        "cpf": "correto",
+        "data_nascimento": "correto",
+        "local_emissao": "inventado",
+        "data_validade": "correto",
+        "categoria_habilitacao": "correto",
+        "data_emissao": "correto"
+      }
+    },
+    {
+      "id": "test-0051",
+      "type": "invoice",
+      "fields": {
+        "emissor": [
+          "correto",
+          "so_formato"
+        ],
+        "data_emissao": [
+          "correto",
+          "so_formato"
+        ],
+        "endereco": [
+          "correto",
+          "so_formato"
+        ],
+        "total": "correto",
+        "numero": "errado",
+        "nif_comprador": "omitido",
+        "imposto": "errado",
+        "nif_emitente": "errado"
+      }
+    },
+    {
+      "id": "test-0052",
+      "type": "invoice",
+      "fields": {
+        "emissor": [
+          "correto",
+          "so_formato"
+        ],
+        "data_emissao": "correto",
+        "total": "correto",
+        "numero": "correto",
+        "imposto": "correto"
+      }
+    },
+    {
+      "id": "test-0053",
+      "type": "rg",
+      "fields": {
+        "nome": "correto",
+        "registro_geral": "correto",
+        "naturalidade": "errado",
+        "cpf": "correto",
+        "orgao_emissor": "errado",
+        "data_expedicao": "correto",
+        "doc_origem": "errado"
+      }
+    },
+    {
+      "id": "test-0054",
+      "type": "invoice",
+      "fields": {
+        "emissor": "errado",
+        "data_emissao": "correto",
+        "endereco": "inventado",
+        "total": "correto"
+      }
+    },
+    {
+      "id": "test-0055",
+      "type": "cnh",
+      "fields": {
+        "nome": "correto",
+        "cpf": "correto",
+        "data_nascimento": "correto",
+        "categoria_habilitacao": "correto",
+        "num_registro": "correto",
+        "data_1a_habilitacao": "correto",
+        "data_validade": "correto"
+      }
+    },
+    {
+      "id": "test-0056",
+      "type": "rg",
+      "fields": {
+        "nome": "correto",
+        "registro_geral": "correto",
+        "naturalidade": "correto",
+        "data_nascimento": "correto",
+        "cpf": "correto",
+        "data_expedicao": "correto"
+      }
+    },
+    {
+      "id": "test-0057",
+      "type": "rg",
+      "fields": {
+        "nome": "correto",
+        "registro_geral": "correto",
+        "naturalidade": "correto",
+        "cpf": "correto",
+        "orgao_emissor": "errado",
+        "data_expedicao": "correto",
+        "doc_origem": [
+          "correto",
+          "so_formato"
+        ]
+      }
+    },
+    {
+      "id": "test-0058",
+      "type": "invoice",
+      "fields": {
+        "emissor": [
+          "correto",
+          "so_formato"
+        ],
+        "data_emissao": "correto",
+        "endereco": [
+          "correto",
+          "so_formato"
+        ],
+        "total": "correto"
+      }
+    },
+    {
+      "id": "test-0059",
+      "type": "cnh",
+      "fields": {
+        "nome": "correto",
+        "cpf": "correto",
+        "data_nascimento": "correto",
+        "filiacao_mae": "errado",
+        "categoria_habilitacao": "correto",
+        "num_registro": "correto",
+        "data_emissao": "correto"
+      }
+    },
+    {
+      "id": "test-0060",
+      "type": "cnh",
+      "fields": {
+        "nome": "correto",
+        "doc_identidade": "correto",
+        "cpf": "correto",
+        "data_nascimento": "correto",
+        "local_emissao": "correto",
+        "data_validade": "correto",
+        "categoria_habilitacao": "correto",
+        "data_emissao": "correto"
+      }
+    },
+    {
+      "id": "test-0061",
+      "type": "cnh",
+      "fields": {
+        "nome": "correto",
+        "cpf": "correto",
+        "data_nascimento": "correto",
+        "filiacao_pai": "correto",
+        "filiacao_mae": "correto",
+        "categoria_habilitacao": "correto",
+        "num_registro": "correto",
+        "data_1a_habilitacao": "correto",
+        "data_emissao": "correto"
+      }
+    },
+    {
+      "id": "test-0062",
+      "type": "invoice",
+      "fields": {
+        "emissor": "errado",
+        "data_emissao": "correto",
+        "total": "correto",
+        "numero": "correto",
+        "nif_comprador": "correto",
+        "nif_emitente": [
+          "errado",
+          "dv_invalido"
+        ]
+      }
+    },
+    {
+      "id": "test-0063",
+      "type": "rg",
+      "fields": {
+        "nome": "correto",
+        "registro_geral": "correto",
+        "filiacao_pai": "correto",
+        "filiacao_mae": "correto",
+        "naturalidade": "correto",
+        "data_nascimento": "correto",
+        "cpf": "correto",
+        "orgao_emissor": "errado",
+        "data_expedicao": "correto",
+        "doc_origem": "errado"
+      }
+    },
+    {
+      "id": "test-0064",
+      "type": "invoice",
+      "fields": {
+        "emissor": "correto",
+        "data_emissao": "correto",
+        "endereco": "inventado",
+        "total": "correto",
+        "numero": "correto",
+        "imposto": "correto"
+      }
+    },
+    {
+      "id": "test-0065",
+      "type": "cnh",
+      "fields": {
+        "nome": "correto",
+        "cpf": "correto",
+        "data_nascimento": "correto",
+        "categoria_habilitacao": "correto",
+        "num_registro": "correto",
+        "data_1a_habilitacao": "correto",
+        "data_validade": "correto"
+      }
+    },
+    {
+      "id": "test-0066",
+      "type": "cnh",
+      "fields": {
+        "nome": "correto",
+        "cpf": "correto",
+        "data_nascimento": "correto",
+        "categoria_habilitacao": "correto",
+        "num_registro": "correto",
+        "data_1a_habilitacao": "correto",
+        "data_validade": "correto"
+      }
+    },
+    {
+      "id": "test-0067",
+      "type": "cnh",
+      "fields": {
+        "nome": "correto",
+        "cpf": "correto",
+        "data_nascimento": "correto",
+        "filiacao_pai": [
+          "errado",
+          "campo_trocado"
+        ],
+        "filiacao_mae": [
+          "errado",
+          "campo_trocado"
+        ],
+        "categoria_habilitacao": "correto",
+        "num_registro": "correto",
+        "data_1a_habilitacao": "correto",
+        "data_emissao": "correto"
+      }
+    },
+    {
+      "id": "test-0068",
+      "type": "cnh",
+      "fields": {
+        "nome": "errado",
+        "cpf": "correto",
+        "data_nascimento": "correto",
+        "filiacao_mae": "errado",
+        "categoria_habilitacao": "correto",
+        "num_registro": "correto",
+        "data_emissao": "correto"
+      }
+    },
+    {
+      "id": "test-0069",
+      "type": "cnh",
+      "fields": {
+        "nome": "correto",
+        "cpf": "correto",
+        "data_nascimento": "correto",
+        "filiacao_mae": "correto",
+        "categoria_habilitacao": "correto",
+        "num_registro": "correto",
+        "data_emissao": "correto"
+      }
+    },
+    {
+      "id": "test-0070",
+      "type": "invoice",
+      "fields": {
+        "emissor": [
+          "correto",
+          "so_formato"
+        ],
+        "data_emissao": "correto",
+        "total": "correto",
+        "numero": "errado",
+        "nif_comprador": "omitido",
+        "nif_emitente": "correto"
+      }
+    },
+    {
+      "id": "test-0071",
+      "type": "rg",
+      "fields": {
+        "nome": [
+          "errado",
+          "campo_trocado"
+        ],
+        "registro_geral": "correto",
+        "filiacao_pai": [
+          "errado",
+          "campo_trocado"
+        ],
+        "filiacao_mae": "correto",
+        "naturalidade": "correto",
+        "data_nascimento": "correto",
+        "cpf": "correto",
+        "data_expedicao": "correto"
+      }
+    },
+    {
+      "id": "test-0072",
+      "type": "rg",
+      "fields": {
+        "nome": "correto",
+        "registro_geral": "correto",
+        "filiacao_pai": "correto",
+        "filiacao_mae": "correto",
+        "naturalidade": "correto",
+        "data_nascimento": "correto",
+        "cpf": "correto",
+        "data_expedicao": "correto"
+      }
+    },
+    {
+      "id": "test-0073",
+      "type": "invoice",
+      "fields": {
+        "emissor": "errado",
+        "data_emissao": "correto",
+        "total": "correto",
+        "numero": "correto",
+        "imposto": "correto"
+      }
+    },
+    {
+      "id": "test-0074",
+      "type": "invoice",
+      "fields": {
+        "emissor": [
+          "correto",
+          "so_formato"
+        ],
+        "data_emissao": "correto",
+        "endereco": [
+          "correto",
+          "so_formato"
+        ],
+        "total": "correto",
+        "numero": "correto",
+        "nif_comprador": "omitido",
+        "imposto": "correto",
+        "nif_emitente": "correto"
+      }
+    },
+    {
+      "id": "test-0075",
+      "type": "rg",
+      "fields": {
+        "nome": "correto",
+        "registro_geral": "correto",
+        "naturalidade": "correto",
+        "cpf": "correto",
+        "orgao_emissor": "correto",
+        "data_expedicao": "correto",
+        "doc_origem": "correto"
+      }
+    },
+    {
+      "id": "test-0076",
+      "type": "rg",
+      "fields": {
+        "nome": "correto",
+        "registro_geral": "correto",
+        "filiacao_pai": [
+          "errado",
+          "campo_trocado"
+        ],
+        "filiacao_mae": [
+          "errado",
+          "campo_trocado"
+        ],
+        "naturalidade": "correto",
+        "data_nascimento": "correto",
+        "cpf": "correto",
+        "data_expedicao": "correto"
+      }
+    },
+    {
+      "id": "test-0077",
+      "type": "invoice",
+      "fields": {
+        "emissor": [
+          "correto",
+          "so_formato"
+        ],
+        "data_emissao": "correto",
+        "endereco": [
+          "correto",
+          "so_formato"
+        ],
+        "total": "correto",
+        "numero": "correto",
+        "imposto": "correto"
+      }
+    },
+    {
+      "id": "test-0078",
+      "type": "rg",
+      "fields": {
+        "nome": "correto",
+        "registro_geral": "correto",
+        "filiacao_pai": [
+          "errado",
+          "campo_trocado"
+        ],
+        "filiacao_mae": [
+          "errado",
+          "campo_trocado"
+        ],
+        "naturalidade": "correto",
+        "data_nascimento": "omitido",
+        "cpf": "correto",
+        "orgao_emissor": "correto",
+        "data_expedicao": "errado",
+        "doc_origem": "correto"
+      }
+    },
+    {
+      "id": "test-0079",
+      "type": "invoice",
+      "fields": {
+        "emissor": [
+          "correto",
+          "so_formato"
+        ],
+        "data_emissao": "correto",
+        "endereco": [
+          "correto",
+          "so_formato"
+        ],
+        "total": "correto",
+        "numero": "correto",
+        "imposto": "correto"
+      }
+    },
+    {
+      "id": "test-0080",
+      "type": "invoice",
+      "fields": {
+        "emissor": [
+          "correto",
+          "so_formato"
+        ],
+        "data_emissao": "correto",
+        "endereco": [
+          "correto",
+          "so_formato"
+        ],
+        "total": "correto",
+        "numero": "correto",
+        "imposto": "correto"
+      }
+    }
+  ]
+}

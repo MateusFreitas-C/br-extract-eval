@@ -1,4 +1,4 @@
-"""CLI: br-extract-eval {models,run,report,regress}."""
+"""CLI: br-extract-eval {models,run,report,regress,rank}."""
 
 from __future__ import annotations
 
@@ -47,10 +47,29 @@ def _build_parser() -> argparse.ArgumentParser:
     rep.add_argument("--no-corrections", action="store_true", help="usa o gabarito original")
     rep.add_argument("--out", type=Path, help="pasta de report.json e report.md (padrão: run_dir)")
 
-    reg = sub.add_parser("regress", help="falha se algum campo piorar além do limite")
-    reg.add_argument("baseline", type=Path)
-    reg.add_argument("current", type=Path)
-    reg.add_argument("--max-drop", type=float, default=0.02)
+    reg = sub.add_parser(
+        "regress",
+        help="compara com um baseline e falha (código 1) se algum campo piorar de verdade",
+        description="Código de saída: 0 sem regressão, 1 com regressão, 2 rodadas não comparáveis.",
+    )
+    reg.add_argument("baseline", type=Path, help="report.json do baseline (ou a pasta dele)")
+    reg.add_argument("current", type=Path, help="report.json da rodada atual (ou a pasta dele)")
+    reg.add_argument(
+        "--max-drop",
+        type=float,
+        default=0.02,
+        help="queda máxima tolerada no acerto, em fração (padrão 0.02 = 2 p.p.)",
+    )
+    reg.add_argument(
+        "--ignore-ci",
+        action="store_true",
+        help="falha por qualquer queda acima do limite, mesmo dentro do ruído",
+    )
+    reg.add_argument("--out", type=Path, help="pasta para regress.json e regress.md")
+
+    rk = sub.add_parser("rank", help="ranking de modelos por tipo de documento e por campo")
+    rk.add_argument("reports", type=Path, nargs="+", help="report.json (ou pastas) a comparar")
+    rk.add_argument("--out", type=Path, help="pasta para ranking.json e ranking.md")
     return p
 
 
@@ -102,6 +121,57 @@ def _cmd_report(args) -> int:
     return 0
 
 
+def _cmd_regress(args) -> int:
+    from .compare import (
+        REGRESS_JSON,
+        REGRESS_MD,
+        NotComparableError,
+        load_report,
+        regress,
+        regress_markdown,
+        write_json_md,
+    )
+
+    try:
+        result = regress(
+            load_report(args.baseline),
+            load_report(args.current),
+            max_drop=args.max_drop,
+            ignore_ci=args.ignore_ci,
+        )
+    except NotComparableError as e:
+        print(f"rodadas não comparáveis: {e}", file=sys.stderr)
+        return 2
+    md = regress_markdown(result)
+    if args.out:
+        write_json_md(result, md, args.out, REGRESS_JSON, REGRESS_MD)
+    print(md, end="")
+    return 0 if result["passed"] else 1
+
+
+def _cmd_rank(args) -> int:
+    from .compare import (
+        RANKING_JSON,
+        RANKING_MD,
+        NotComparableError,
+        load_report,
+        rank,
+        rank_markdown,
+        write_json_md,
+    )
+
+    try:
+        ranking = rank([load_report(p) for p in args.reports])
+    except NotComparableError as e:
+        print(f"rodadas não comparáveis: {e}", file=sys.stderr)
+        return 2
+    md = rank_markdown(ranking)
+    if args.out:
+        write_json_md(ranking, md, args.out, RANKING_JSON, RANKING_MD)
+    print(md, end="")
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     args = _build_parser().parse_args(argv)
 
@@ -119,9 +189,10 @@ def main(argv: list[str] | None = None) -> int:
         return _cmd_report(args)
 
     if args.command == "regress":
-        from .report import regress
+        return _cmd_regress(args)
 
-        return 0 if regress(args.baseline, args.current, args.max_drop) else 1
+    if args.command == "rank":
+        return _cmd_rank(args)
 
     return 2
 

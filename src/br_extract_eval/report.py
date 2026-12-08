@@ -343,8 +343,3 @@ def write_report(report: dict[str, Any], out_dir: Path) -> tuple[Path, Path]:
     js.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     md.write_text(to_markdown(report), encoding="utf-8")
     return js, md
-
-
-def regress(baseline: Path, current: Path, max_drop: float) -> bool:
-    """Modo de regressão para CI: False se algum campo cair mais que max_drop (fase 4)."""
-    raise NotImplementedError

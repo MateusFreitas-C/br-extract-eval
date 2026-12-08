@@ -141,4 +141,9 @@ python scripts/fase3_revisao.py aplicar                               # taxa de 
 
 Fase 4: ranking de 3–4 modelos no mesmo teste, com comparação pareada, e o modo de regressão
 (`br-extract-eval regress`), usando `results/br-doc-test/qwen-hf/report.json` como primeiro
-baseline. A NF-e passa para o runner, com prompt e schema próprios.
+baseline.
+
+Fase 5: carregador genérico de documentos (pasta ou JSONL com imagem, schema e gabarito por
+documento) e prompt configurável na CLI, para avaliar conjuntos fora do br-doc sem escrever código.
+A NF-e privada, com prompt, schema e itens próprios, entra no runner por ele, antes da versão
+0.1.0 no PyPI.

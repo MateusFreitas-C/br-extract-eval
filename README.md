@@ -27,8 +27,7 @@ O melhor modelo num conjunto pode ser o pior no outro. Três modelos abertos, me
 
 Acerto por campo, com IC 95% por bootstrap. Rankings completos:
 [br-doc](https://github.com/MateusFreitas-C/br-extract-eval/blob/main/results/br-doc-test/ranking.md)
-e [NF-e](https://github.com/MateusFreitas-C/br-extract-eval/blob/main/results/nfe/ranking.md)
-(conjunto privado, só agregados). Por isso vale rodar nos seus próprios documentos antes de
+e [NF-e](https://github.com/MateusFreitas-C/br-extract-eval/blob/main/results/nfe/ranking.md). Por isso vale rodar nos seus próprios documentos antes de
 escolher o modelo.
 
 ## Instalação

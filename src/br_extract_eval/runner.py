@@ -5,7 +5,8 @@ as correções do gabarito. Assim, corrigir o gabarito não exige chamar o model
 
 Estrutura de `out_dir`:
     run.json        manifesto: modelo, preço e data, dataset, hash do prompt, início e fim
-    <doc_id>.json   um registro por documento, com `output` ou `error`
+    <doc_id>.json   um registro por documento, com `output` ou `error` e o número de páginas
+                    enviadas (`pages`; `pages_total` quando `max_paginas` cortou o documento)
 """
 
 from __future__ import annotations
@@ -73,9 +74,16 @@ def _record(
     """Chama o modelo. Erro de API (429, timeout) é tentado de novo com espera crescente;
     resposta sem JSON não é, porque é resultado do modelo, não falha de transporte."""
     rec: dict[str, Any] = {"id": doc.id, "type": doc.doc_type, "started_at": _now()}
+    try:
+        pages = doc.pages
+    except Exception as e:  # arquivo ilegível: registra como erro do documento, sem chamar
+        return rec | {"output": None, "error": f"{type(e).__name__}: {e}"[:500], "attempts": 0}
+    rec["pages"] = len(pages)
+    if pages.truncated:
+        rec["pages_total"] = pages.total
     for attempt in range(1, retries + 2):
         try:
-            r = model.extract(doc.image, doc.schema, prompt)
+            r = model.extract(list(pages), doc.schema, prompt)
             break
         except ParseError as e:
             return rec | {"output": None, "error": f"ParseError: {e}"[:500], "attempts": attempt}
@@ -142,16 +150,7 @@ def run(
 
     manifest: dict[str, Any] = {
         "model": model_info(model),
-        "dataset": (
-            {
-                "name": dataset.name,
-                "split": dataset.split,
-                "file": dataset.path.name,
-                "sha256": sha256_file(dataset.path),
-            }
-            if dataset
-            else previous.get("dataset")
-        ),
+        "dataset": dataset.manifest() if dataset else previous.get("dataset"),
         "n_docs": len(docs),
         "doc_ids": [d.id for d in docs],
         "prompt_sha256": prompt_hash,

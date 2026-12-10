@@ -9,9 +9,10 @@ Opções no models.toml:
 from __future__ import annotations
 
 import time
+from collections.abc import Sequence
 from typing import Any
 
-from ._common import image_mime, parse_json
+from ._common import as_pages, image_mime, parse_json
 from .base import ExtractionResult, ModelConfig
 from .registry import register
 
@@ -31,7 +32,9 @@ class GeminiModel:
             client = genai.Client(api_key=api_key)
         self._client = client
 
-    def extract(self, image: bytes, schema: dict[str, Any], prompt: str) -> ExtractionResult:
+    def extract(
+        self, images: bytes | Sequence[bytes], schema: dict[str, Any], prompt: str
+    ) -> ExtractionResult:
         from google.genai import types
 
         cfg: dict[str, Any] = {
@@ -46,7 +49,10 @@ class GeminiModel:
         start = time.perf_counter()
         resp = self._client.models.generate_content(
             model=self.config.model,
-            contents=[types.Part.from_bytes(data=image, mime_type=image_mime(image)), prompt],
+            contents=[
+                *(types.Part.from_bytes(data=p, mime_type=image_mime(p)) for p in as_pages(images)),
+                prompt,
+            ],
             config=types.GenerateContentConfig(**cfg),
         )
         latency = time.perf_counter() - start

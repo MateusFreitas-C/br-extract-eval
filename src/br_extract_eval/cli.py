@@ -1,4 +1,4 @@
-"""CLI: br-extract-eval {models,run,report,regress,rank}."""
+"""CLI: br-extract-eval {models,check,run,report,regress,rank}."""
 
 from __future__ import annotations
 
@@ -26,15 +26,27 @@ def _build_parser() -> argparse.ArgumentParser:
     r = sub.add_parser("run", help="roda um modelo no dataset e grava saídas, custo e latência")
     r.add_argument("--model", required=True, help="nome do bloco em models.toml")
     r.add_argument("--config", type=Path, default=Path("models.toml"))
-    r.add_argument("--dataset", choices=DATASETS, default="br-doc")
-    r.add_argument("--split", default="test")
+    r.add_argument(
+        "--dataset",
+        default="br-doc",
+        help=f"{' | '.join(DATASETS)} ou o caminho de uma pasta com dataset.toml",
+    )
+    r.add_argument("--split", default="test", help="split do br-doc (pastas não têm split)")
     r.add_argument("--data-dir", type=Path, help="pasta do dataset (padrão: data/raw/<dataset>)")
+    r.add_argument(
+        "--prompt",
+        type=Path,
+        help="arquivo com o prompt (precisa ter {schema}); padrão: o do dataset.toml ou o embutido",
+    )
     r.add_argument("--limit", type=int, help="só os N primeiros documentos")
     r.add_argument("--workers", type=int, default=1, help="chamadas em paralelo")
     r.add_argument("--out", type=Path, default=Path("outputs"))
     again = r.add_mutually_exclusive_group()
     again.add_argument("--retry-errors", action="store_true", help="refaz os que falharam")
     again.add_argument("--force", action="store_true", help="refaz todos")
+
+    ck = sub.add_parser("check", help="confere uma pasta de dataset antes de rodar")
+    ck.add_argument("path", type=Path, help="pasta com dataset.toml")
 
     rep = sub.add_parser("report", help="gera o relatório por campo de um run")
     rep.add_argument("run_dir", type=Path, help="pasta gravada por `run`")
@@ -74,16 +86,24 @@ def _build_parser() -> argparse.ArgumentParser:
 
 
 def _cmd_run(args) -> int:
-    from .datasets import load_dataset, resolve_dataset
+    from .datasets import dataset_prompt, load_spec, resolve_dataset
     from .env import load_dotenv
     from .models import load_model
+    from .models.prompt import DEFAULT_PROMPT
     from .runner import run
 
     load_dotenv()
     spec = resolve_dataset(args.dataset, args.split, args.data_dir)
-    docs = load_dataset(args.dataset, args.split, data_dir=args.data_dir, limit=args.limit)
+    docs = load_spec(spec, limit=args.limit)
+    if args.prompt is not None:
+        prompt = args.prompt.read_text(encoding="utf-8")
+        if "{schema}" not in prompt:
+            print(f"{args.prompt}: o prompt precisa ter {{schema}}", file=sys.stderr)
+            return 2
+    else:
+        prompt = dataset_prompt(spec) or DEFAULT_PROMPT
     model = load_model(args.model, args.config)
-    out_dir = args.out / f"{args.dataset}-{args.split}" / args.model
+    out_dir = args.out / spec.run_label / args.model
 
     def progress(rec):
         status = "erro" if rec.get("error") else f"{rec['latency_s']:.1f}s"
@@ -94,6 +114,7 @@ def _cmd_run(args) -> int:
         docs,
         out_dir,
         dataset=spec,
+        prompt_template=prompt,
         workers=args.workers,
         force=args.force,
         retry_errors=args.retry_errors,
@@ -101,6 +122,18 @@ def _cmd_run(args) -> int:
     )
     print(f"→ {out_dir}")
     return 0
+
+
+def _cmd_check(args) -> int:
+    from .datasets.pasta import DatasetError, check, check_markdown
+
+    try:
+        res = check(args.path)
+    except DatasetError as e:
+        print(e, file=sys.stderr)
+        return 2
+    print(check_markdown(res), end="")
+    return 1 if res["problemas"] else 0
 
 
 def _cmd_report(args) -> int:
@@ -181,6 +214,9 @@ def main(argv: list[str] | None = None) -> int:
         for name, cfg in load_configs(args.config).items():
             print(f"{name}\t{cfg.provider}\t{cfg.model}")
         return 0
+
+    if args.command == "check":
+        return _cmd_check(args)
 
     if args.command == "run":
         return _cmd_run(args)

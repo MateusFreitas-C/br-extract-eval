@@ -39,27 +39,55 @@ def error_class(r: FieldResult) -> str | None:
 # --- avaliação de um run -------------------------------------------------------------------
 
 
+def _eval_schema(specs) -> dict[str, Any]:
+    from .datasets.pasta import LIST_KIND
+    from .extractbench import field_schema, list_schema
+
+    props = {}
+    for n, s in specs.items():
+        if s.kind == LIST_KIND:
+            p = s.params
+            props[n] = list_schema(
+                p["fields"], keys=p["keys"], text_key=p.get("text_key"),
+                threshold=p.get("threshold", 0.6), required=p.get("required"),
+            )  # fmt: skip
+        else:
+            props[n] = field_schema(s.kind, **s.params)
+    return {"type": "object", "properties": props}
+
+
 def _evaluate_docs(docs, records) -> list[dict[str, Any]]:
-    from .datasets.canonical import canonicalize
-    from .extractbench import evaluate, field_schema
+    from .datasets.canonical import canonicalize, from_fields
+    from .extractbench import evaluate
 
     rows = []
     for doc in docs:
         rec = records.get(doc.id)
         pred = rec.get("output") if rec else None
-        cn = canonicalize(doc.doc_type, doc.schema["properties"], doc.expected, pred)
-        schema = {
-            "type": "object",
-            "properties": {n: field_schema(s.kind, **s.params) for n, s in cn.specs.items()},
-        }
-        ev = evaluate(schema, cn.gold, cn.pred)
-        fields = {}
+        if doc.fields is not None:
+            cn = from_fields(doc.fields, doc.expected, pred, doc.ignored)
+        else:
+            cn = canonicalize(doc.doc_type, doc.schema["properties"], doc.expected, pred)
+        ev = evaluate(_eval_schema(cn.specs), cn.gold, cn.pred)
+        fields, lists = {}, {}
         for name in cn.specs:
+            if name in ev.lists:
+                lists[name] = ev.lists[name]
+                continue
             r = ev.fields[name]
             if cn.pred is None and r.outcome is Outcome.OMITIDO:
                 r = FieldResult(Outcome.OMITIDO, r.kind, NO_RESPONSE)
             fields[name] = r
-        rows.append({"id": doc.id, "type": doc.doc_type, "fields": fields, "record": rec})
+        rows.append(
+            {
+                "id": doc.id,
+                "type": doc.doc_type,
+                "fields": fields,
+                "lists": lists,
+                "ignored": len(doc.ignored),
+                "record": rec,
+            }
+        )
     return rows
 
 
@@ -91,6 +119,7 @@ def _summary(rows, *, n_boot: int, seed: int, stratify: bool) -> dict[str, Any]:
         "outcomes": dict(outcomes),
         "errors": {"leitura": classes["leitura"], "estrutura": classes["estrutura"]},
         "correct_format_only": so_formato,
+        "ignored_fields": sum(row.get("ignored", 0) for row in rows),
     }
 
 
@@ -118,6 +147,46 @@ def _field_table(rows, *, n_boot: int, seed: int) -> dict[str, Any]:
     return out
 
 
+def _list_table(rows) -> dict[str, Any]:
+    """Itens de lista somados entre documentos (micro): precisão, revocação e F1 por item
+    inteiro, itens omitidos e inventados, e acerto de cada subcampo nos pares alinhados."""
+    acc: dict[str, dict[str, Any]] = {}
+    for row in rows:
+        for name, d in row["lists"].items():
+            a = acc.setdefault(
+                name,
+                {"n_docs": 0, "n_expected": 0, "n_predicted": 0, "correct": 0, "omitted": 0,
+                 "invented": 0, "per_field": {}},
+            )  # fmt: skip
+            a["n_docs"] += 1
+            for k in ("n_expected", "n_predicted", "correct"):
+                a[k] += d[k]
+            a["omitted"] += len(d["omitted"])
+            a["invented"] += len(d["invented"])
+            for f, (ok, n) in d["per_field"].items():
+                pf = a["per_field"].setdefault(f, [0, 0])
+                pf[0] += ok
+                pf[1] += n
+    out = {}
+    for name, a in acc.items():
+        prec = _rate(a["correct"], a["n_predicted"])
+        rec = _rate(a["correct"], a["n_expected"])
+        f1 = 2 * prec * rec / (prec + rec) if prec and rec else (0.0 if a["n_expected"] else None)
+        out[name] = {
+            k: a[k]
+            for k in ("n_docs", "n_expected", "n_predicted", "correct", "omitted", "invented")
+        } | {
+            "precision": prec,
+            "recall": rec,
+            "f1": f1,
+            "fields": {
+                f: {"correct": ok, "pairs": n, "accuracy": _rate(ok, n)}
+                for f, (ok, n) in a["per_field"].items()
+            },  # fmt: skip
+        }
+    return out
+
+
 def _cost(records: list[dict[str, Any]], manifest: dict[str, Any]) -> dict[str, Any]:
     ok = [r for r in records if not r.get("error") and r.get("latency_s") is not None]
     lat = [r["latency_s"] for r in ok]
@@ -126,9 +195,19 @@ def _cost(records: list[dict[str, Any]], manifest: dict[str, Any]) -> dict[str, 
     costs = [r["cost_usd"] for r in ok if r.get("cost_usd") is not None]
     model = manifest.get("model", {})
     days = sorted({r["started_at"][:10] for r in records if r.get("started_at")})
+    pages = [r["pages"] for r in records if r.get("pages") is not None]
     return {
         "n_calls": len(records),
         "n_errors": sum(bool(r.get("error")) for r in records),
+        "pages": (
+            {
+                "mean": sum(pages) / len(pages),
+                "max": max(pages),
+                "truncated_docs": sum("pages_total" in r for r in records),
+            }
+            if pages
+            else None
+        ),
         "measured_on": days,
         "latency_s": (
             {
@@ -169,16 +248,17 @@ def build_report(
 ) -> dict[str, Any]:
     """Relatório de um run, só com agregados e desfechos (nenhum valor de documento)."""
     from . import __version__
-    from .datasets import load_dataset, resolve_dataset
+    from .datasets import load_spec, resolve_dataset
     from .datasets.corrections import apply_corrections, count_applicable, load_corrections
     from .runner import load_run, sha256_file
 
     manifest, records = load_run(run_dir)
     ds = manifest["dataset"]
-    spec = resolve_dataset(ds["name"], ds["split"], data_dir)
-    if ds.get("sha256") and sha256_file(spec.path) != ds["sha256"]:
-        raise ValueError(f"{spec.path} não é o mesmo arquivo usado no run (sha256 diferente).")
-    docs = load_dataset(ds["name"], ds["split"], data_dir=data_dir)
+    where = ds["path"] if ds.get("kind") == "pasta" else ds["name"]
+    spec = resolve_dataset(where, ds["split"], data_dir)
+    if ds.get("sha256") and spec.sha256() != ds["sha256"]:
+        raise ValueError(f"{spec.path} não é o mesmo dataset usado no run (sha256 diferente).")
+    docs = load_spec(spec)
     n_corr = 0
     if corrections is not None:
         fixes = load_corrections(corrections)
@@ -197,6 +277,8 @@ def build_report(
         by_type[t] = _summary(trows, n_boot=n_boot, seed=seed, stratify=False) | {
             "fields": _field_table(trows, n_boot=n_boot, seed=seed)
         }
+        if lists := _list_table(trows):
+            by_type[t]["lists"] = lists
     return {
         "meta": {
             "model": manifest.get("model"),
@@ -229,6 +311,16 @@ def build_report(
                     for n, r in row["fields"].items()
                 },
             }
+            | (
+                {
+                    "lists": {
+                        n: {k: d[k] for k in ("n_expected", "n_predicted", "correct")}
+                        for n, d in row["lists"].items()
+                    }
+                }
+                if row["lists"]
+                else {}
+            )
             for row in rows
         ],
     }
@@ -289,10 +381,18 @@ def to_markdown(report: dict[str, Any]) -> str:
         "trocados). Erro de estrutura: omitido, inventado, valor do campo vizinho, tipo que não "
         "converte ou documento sem resposta. Só formato: acertos que diferem do gabarito só na "
         "formatação (máscara, data dd/mm/aaaa, caixa).",
-        "",
-        "## Custo e latência",
-        "",
     ]
+    if n_ign := overall.get("ignored_fields"):
+        lines += [
+            "",
+            (
+                "1 campo ficou fora da conta porque o gabarito o marcou como incerto."
+                if n_ign == 1
+                else f"{n_ign} campos ficaram fora da conta porque o gabarito os marcou como "
+                "incertos."
+            ),
+        ]
+    lines += ["", "## Custo e latência", ""]
     lat = cost["latency_s"]
     lines += [
         f"- Chamadas: {cost['n_calls']}, falhas: {cost['n_errors']}; medido em "
@@ -306,6 +406,12 @@ def to_markdown(report: dict[str, Any]) -> str:
         f"- Tokens médios por documento: {_num(cost['tokens_mean']['input'], '.0f')} de entrada, "
         f"{_num(cost['tokens_mean']['output'], '.0f')} de saída",
     ]
+    if (pg := cost.get("pages")) and pg["max"] > 1:
+        cut = pg["truncated_docs"]
+        lines.append(
+            f"- Páginas por documento: média {_num(pg['mean'])}, máx. {pg['max']}"
+            + (f"; {cut} documentos cortados por max_paginas" if cut else "")
+        )
     c = cost["cost_usd"]
     if c:
         p = c["price_per_mtok"] or {}
@@ -334,6 +440,21 @@ def to_markdown(report: dict[str, Any]) -> str:
                 f"| {o.get('errado', 0)} | {o.get('omitido', 0)} | {o.get('inventado', 0)} "
                 f"| {diag} |"
             )
+        for name, ls in s.get("lists", {}).items():
+            lines += [
+                "",
+                f"### Lista `{name}`",
+                "",
+                f"{ls['n_expected']} itens no gabarito, {ls['n_predicted']} na saída, "
+                f"{ls['correct']} corretos (todos os subcampos obrigatórios certos): precisão "
+                f"{_pct(ls['precision'])}, revocação {_pct(ls['recall'])}, F1 {_pct(ls['f1'])}. "
+                f"{ls['omitted']} itens omitidos e {ls['invented']} inventados.",
+                "",
+                "| Subcampo | Pares | Acerto |",
+                "| --- | --- | --- |",
+            ]
+            for f, fs in ls["fields"].items():
+                lines.append(f"| {f} | {fs['pairs']} | {_pct(fs['accuracy'])} |")
     return "\n".join(lines) + "\n"
 
 

@@ -11,9 +11,10 @@ Opções no models.toml:
 from __future__ import annotations
 
 import time
+from collections.abc import Sequence
 from typing import Any
 
-from ._common import data_url, parse_json
+from ._common import image_parts, parse_json
 from .base import ExtractionResult, ModelConfig
 from .registry import register
 
@@ -48,16 +49,15 @@ class HuggingFaceModel:
             return {"type": "json_object"}
         return None
 
-    def extract(self, image: bytes, schema: dict[str, Any], prompt: str) -> ExtractionResult:
+    def extract(
+        self, images: bytes | Sequence[bytes], schema: dict[str, Any], prompt: str
+    ) -> ExtractionResult:
         kwargs: dict[str, Any] = {
             "model": self.config.model,
             "messages": [
                 {
                     "role": "user",
-                    "content": [
-                        {"type": "image_url", "image_url": {"url": data_url(image)}},
-                        {"type": "text", "text": prompt},
-                    ],
+                    "content": [*image_parts(images), {"type": "text", "text": prompt}],
                 }
             ],
             "temperature": self.temperature,

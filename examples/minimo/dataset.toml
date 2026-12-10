@@ -1,0 +1,36 @@
+# Conjunto de exemplo: 3 cupons fictícios de posto de combustível (NFC-e).
+# Confira com `br-extract-eval check examples/minimo` e rode com
+# `br-extract-eval run --model <modelo> --dataset examples/minimo`.
+
+nome = "exemplo-minimo"
+plugins = ["tipos.py"]  # registra o tipo `placa`, que não existe na biblioteca
+
+[leitura]
+dpi = 150
+max_paginas = 5
+
+[gabarito]
+arquivo = "gabarito.jsonl"
+nulos = ["", "None", "null"]
+ignorar = ["(?)"]
+
+[tipos.cupom.campos]
+emitente = { tipo = "texto", similaridade = "tokens", threshold = 0.8, descricao = "Razão social do emitente" }
+cnpj_emitente = { tipo = "cnpj", descricao = "CNPJ do emitente" }
+data_emissao = { tipo = "data", descricao = "Data de emissão" }
+placa = { tipo = "placa", descricao = "Placa do veículo" }
+pagamento = { tipo = "conjunto", sinonimos = { "cartao" = ["cartão de débito", "cartão de crédito"] }, descricao = "Formas de pagamento" }
+valor_total = { tipo = "moeda", descricao = "Valor total da nota" }
+
+[tipos.cupom.campos.tipo_documento]
+tipo = "enum"
+valores = ["NF-e", "NFC-e"]
+sinonimos = { "NFC-e" = ["cupom fiscal", "nota fiscal de consumidor eletronica"] }
+descricao = "Modelo do documento fiscal"
+
+[tipos.cupom.campos.itens]
+tipo = "lista"
+descricao = "Itens vendidos"
+chaves = ["valor_total"]
+texto = "descricao"
+subcampos = { descricao = "texto", quantidade = "quantidade", valor_total = "moeda" }

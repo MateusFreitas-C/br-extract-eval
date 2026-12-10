@@ -23,7 +23,11 @@ aceitas. A revisão e as decisões foram feitas por um só revisor (o Claude, co
 sem segunda revisão humana: 13 das 16 divergências foram aceitas. Os dados de CNH e RG são fictícios segundo a fonte (BID Dataset).
 
 Documentos privados (ex.: NF-e reais) ficam em `data/private/`, também ignorado pelo git;
-publique só resultados agregados.
+publique só resultados agregados. Para avaliar um conjunto privado, monte nele uma pasta no formato
+do carregador genérico (`dataset.toml`, gabarito e `docs/`, ver o README) e use
+`ids_anonimos = true`: os ids das saídas e do relatório viram `doc-0001`, `doc-0002`..., sem nome
+de arquivo. Tipos de campo e sinônimos que só fazem sentido para esse conjunto ficam num plugin
+dentro da própria pasta. `scripts/nfe_para_pasta.py` monta assim a NF-e privada.
 
 Fonte inicial: [CLMARRARA/br-doc-extraction](https://huggingface.co/datasets/CLMARRARA/br-doc-extraction):
 510 imagens de CNH, RG e nota fiscal (170 de cada), com schema e JSON esperado.

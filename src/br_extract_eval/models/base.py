@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from collections.abc import Sequence
 from dataclasses import dataclass, field
 from typing import Any, Protocol, runtime_checkable
 
@@ -47,8 +48,13 @@ class ExtractionResult:
 
 @runtime_checkable
 class ExtractionModel(Protocol):
-    """Qualquer modelo que recebe a imagem de um documento e devolve JSON no schema."""
+    """Qualquer modelo que recebe as páginas de um documento e devolve JSON no schema.
+
+    ``images`` é uma imagem (bytes) ou uma sequência de páginas, na ordem do documento.
+    """
 
     name: str
 
-    def extract(self, image: bytes, schema: dict[str, Any], prompt: str) -> ExtractionResult: ...
+    def extract(
+        self, images: bytes | Sequence[bytes], schema: dict[str, Any], prompt: str
+    ) -> ExtractionResult: ...

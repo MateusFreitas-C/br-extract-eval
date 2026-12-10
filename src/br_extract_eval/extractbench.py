@@ -6,7 +6,8 @@ Ao importar este módulo, as métricas abaixo entram no ``global_metric_registry
 
 - ``br_<tipo>`` para cada tipo de ``comparators.KINDS`` (``br_cpf``, ``br_cnpj``, ``br_chave_nfe``,
   ``br_data``, ``br_moeda``, ``br_quantidade``, ``br_inteiro``, ``br_identificador``,
-  ``br_texto``, ``br_enum``). O ``details`` traz o desfecho (correto, errado, omitido, inventado)
+  ``br_texto``, ``br_enum``, ``br_conjunto``). Tipos registrados depois com ``register_kind``
+  ganham a métrica na hora. O ``details`` traz o desfecho (correto, errado, omitido, inventado)
   e o diagnóstico;
 - ``br_lista``: alinhamento determinístico de itens (``align``) com precisão, revocação e F1 por
   item inteiro. Substitui o ``array_llm``, que manda as duas listas para um LLM.
@@ -37,7 +38,7 @@ except ImportError as e:  # pragma: no cover - depende do extra instalado
 
 from .align import align, item_scores
 from .coerce import CoercionIssue, coerce_document, prepare_schema
-from .comparators import KINDS, FieldResult, Outcome, compare, is_empty
+from .comparators import _ON_REGISTER, KINDS, FieldResult, Outcome, compare, is_empty
 
 NUMERIC_KINDS = {"moeda", "quantidade"}
 LIST_METRIC_ID = "br_lista"
@@ -123,7 +124,7 @@ class BrListMetric:
 
 
 def register() -> tuple[str, ...]:
-    """Registra (ou re-registra) as métricas ``br_*``. Chame de novo após ``register_kind``."""
+    """Registra (ou re-registra) as métricas ``br_*``; ``register_kind`` já chama de novo."""
     ids = []
     for kind in KINDS:
         ids.append(
@@ -136,6 +137,7 @@ def register() -> tuple[str, ...]:
 
 
 register()
+_ON_REGISTER.append(register)
 
 
 # --- montagem de schema -------------------------------------------------------

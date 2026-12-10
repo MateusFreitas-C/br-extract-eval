@@ -59,7 +59,7 @@ def load(parquet: str | Path, limit: int | None = None) -> Iterator[Document]:
         yield Document(
             id=f"{Path(parquet).stem.split('-')[0]}-{i:04d}",
             doc_type=row["type"],
-            image=row["image"]["bytes"],
+            source=row["image"]["bytes"],
             schema=to_json_schema(parse_dataset_schema(row["schema"])),
             expected=json.loads(row["response"]),
         )

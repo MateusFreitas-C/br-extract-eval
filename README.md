@@ -1,8 +1,13 @@
 # br-extract-eval
 
-Avaliação campo a campo de extração estruturada em documentos brasileiros (CNH, RG, nota fiscal),
-com comparadores que entendem CPF, CNPJ, datas dd/mm/aaaa, valores em reais e chave de NF-e,
-custo e latência por documento, e um modo de regressão para CI.
+Avaliação campo a campo de extração estruturada em documentos brasileiros (CNH, RG, nota fiscal
+ou qualquer conjunto seu, em imagem ou PDF), com comparadores que entendem CPF, CNPJ, datas
+dd/mm/aaaa, valores em reais e chave de NF-e, custo e latência por documento, e um modo de
+regressão para CI.
+
+```bash
+pip install "br-extract-eval[hf,pdf,extractbench]"
+```
 
 ## Status
 
@@ -12,7 +17,7 @@ custo e latência por documento, e um modo de regressão para CI.
 | 2 | Comparadores brasileiros e alinhamento de listas, com testes ([nota](docs/fase-2.md)) | feito em 02/12/2026 |
 | 3 | Runner com relatório por campo, custo e latência ([nota](docs/fase-3.md)) | feito em 03/12/2026 |
 | 4 | Ranking de 3 modelos e modo de regressão ([nota](docs/fase-4.md), [ranking](results/br-doc-test/ranking.md)) | feito em 08/12/2026 |
-| 5 | Carregador genérico de documentos, versão 0.1.0 no PyPI e post | pendente |
+| 5 | Carregador genérico de documentos, PDF com várias páginas, versão 0.1.0 ([nota](docs/fase-5.md), [ranking da NF-e](results/nfe/ranking.md)) | feito em 09/12/2026; publicação no PyPI pendente |
 
 ## Escopo
 
@@ -54,6 +59,69 @@ resultado = evaluate(schema, gabarito, saida_do_modelo)
 resultado.fields["data_emissao"]  # FieldResult(outcome, kind, detail)
 resultado.lists["itens"]  # precisão, revocação, F1, pares, omitidos, inventados
 ```
+
+### Avaliar seus próprios documentos
+
+Um conjunto é uma pasta com os documentos, um gabarito e um `dataset.toml` que diz o tipo de cada
+campo. Não é preciso escrever código:
+
+```
+meu-conjunto/
+  dataset.toml
+  gabarito.jsonl      # ou gabarito.csv
+  docs/               # PNG, JPEG ou PDF (várias páginas viram várias imagens na mesma chamada)
+```
+
+```toml
+nome = "minhas-notas"
+
+[leitura]
+max_paginas = 10            # PDFs maiores são cortados (o relatório conta quantos)
+ids_anonimos = true         # os ids viram doc-0001, doc-0002... nas saídas e no relatório
+
+[gabarito]
+ignorar = ["(?)"]           # valor marcado como incerto sai da conta naquele documento
+
+[tipos.nfe.campos]
+chave_acesso = { tipo = "chave_nfe" }
+emitente = { tipo = "texto", similaridade = "tokens", threshold = 0.8 }
+data_emissao = "data"
+valor_total = "moeda"
+desconto = { tipo = "moeda", zero_e_vazio = true }
+
+[tipos.nfe.campos.tipo_documento]
+tipo = "enum"
+valores = ["NF-e", "NFC-e"]
+sinonimos = { "NFC-e" = ["cupom fiscal"] }
+
+[tipos.nfe.campos.itens]
+tipo = "lista"
+chaves = ["valor_total"]    # pareamento dos itens antes de pontuar
+texto = "descricao"
+subcampos = { descricao = "texto", quantidade = "quantidade", valor_total = "moeda" }
+```
+
+```bash
+br-extract-eval check meu-conjunto                     # confere arquivos, ids e marcadores
+br-extract-eval run --model qwen-hf --dataset meu-conjunto [--prompt meu-prompt.txt]
+br-extract-eval report outputs/minhas-notas/qwen-hf
+```
+
+O schema enviado ao modelo é gerado do `dataset.toml`. O gabarito pode ser JSONL (um documento
+por linha, aceita listas) ou CSV (uma coluna por campo). Um tipo de campo que a biblioteca não
+tem entra por um plugin local (`plugins = ["tipos.py"]`, que chama `register_kind`). Exemplo
+completo, com dados fictícios e um PDF de duas páginas: [`examples/minimo`](examples/minimo).
+
+| Tipo | Compara | Diagnóstico do erro |
+| --- | --- | --- |
+| `cpf`, `cnpj`, `cpf_cnpj`, `chave_nfe`, `nif` | só os dígitos | `dv_invalido` |
+| `data` | a data, em qualquer formato comum | `dia_mes_trocados`, `tipo_invalido` |
+| `moeda`, `quantidade`, `inteiro` | o número, com tolerância | `tipo_invalido` |
+| `identificador` | letras e dígitos, sem pontuação | |
+| `texto` | sem acento, pontuação e caixa; `threshold` e `similaridade = "tokens"` para aproximado | |
+| `enum` | o valor, com `sinonimos` opcionais | |
+| `conjunto` | os itens de "a, b; c", em qualquer ordem, com `sinonimos` | `parcial` |
+| `lista` | itens alinhados antes de pontuar: precisão, revocação e F1 | itens omitidos e inventados |
 
 ### Rodar um modelo e gerar o relatório
 

@@ -54,6 +54,11 @@ def test_parse_json_tolerant(text):
     assert parse_json(text) == {"a": 1}
 
 
+def test_parse_json_leading_zero():
+    text = '{"serie": 001, "n": [007, 0.5], "t": "a: 001, b", "v": 0}'
+    assert parse_json(text) == {"serie": "001", "n": ["007", 0.5], "t": "a: 001, b", "v": 0}
+
+
 @pytest.mark.parametrize("text", ["", None, "sem json", "[1, 2]"])
 def test_parse_json_errors(text):
     with pytest.raises(ParseError):
@@ -155,3 +160,33 @@ def test_huggingface_bill_to_passed_to_client(monkeypatch):
     HuggingFaceModel(cfg, "k")
     assert seen["bill_to"] == "minha-org"
     assert seen["provider"] == "auto"
+
+
+def test_several_pages_become_several_image_parts():
+    pages = [PNG, JPG, PNG]
+    hf_chat = FakeChat('{"cpf": "1"}')
+    cfg = _parse("hf", {"provider": "huggingface", "model": "Qwen/X"})
+    HuggingFaceModel(cfg, "k", client=hf_chat).extract(pages, SCHEMA, "p")
+    content = hf_chat.calls[0]["messages"][0]["content"]
+    assert [c["type"] for c in content] == ["image_url"] * 3 + ["text"]
+    assert content[1]["image_url"]["url"].startswith("data:image/jpeg")
+
+    client, chat = openai_client('{"cpf": "1"}')
+    cfg = _parse("gpt", {"provider": "openai", "model": "gpt-x"})
+    OpenAICompatModel(cfg, "k", client=client).extract(pages, SCHEMA, "p")
+    assert [c["type"] for c in chat.calls[0]["messages"][0]["content"]] == ["text"] + [
+        "image_url"
+    ] * 3
+
+    fake = FakeGemini('{"cpf": "1"}')
+    cfg = _parse("g", {"provider": "gemini", "model": "gemini-x"})
+    GeminiModel(cfg, "k", client=fake).extract(pages, SCHEMA, "p")
+    *parts, prompt = fake.calls[0]["contents"]
+    assert [p.inline_data.mime_type for p in parts] == ["image/png", "image/jpeg", "image/png"]
+    assert prompt == "p"
+
+
+def test_no_pages_is_an_error():
+    cfg = _parse("hf", {"provider": "huggingface", "model": "Qwen/X"})
+    with pytest.raises(ValueError, match="sem páginas"):
+        HuggingFaceModel(cfg, "k", client=FakeChat("{}")).extract([], SCHEMA, "p")

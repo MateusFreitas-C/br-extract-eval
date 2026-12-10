@@ -1,0 +1,43 @@
+name: Release
+
+# Publica no PyPI quando uma tag vX.Y.Z é enviada. Usa trusted publishing (sem token): o projeto
+# precisa estar cadastrado em pypi.org com este repositório, o workflow release.yml e o
+# ambiente "pypi".
+
+on:
+  push:
+    tags: ["v*"]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: pip install -e ".[dev,openai,hf,gemini,pdf,extractbench]" build twine
+      - run: ruff check . && ruff format --check . && pytest
+      - name: Versão da tag igual à do pacote
+        run: |
+          v=$(python -c "import br_extract_eval; print(br_extract_eval.__version__)")
+          test "v$v" = "$GITHUB_REF_NAME"
+      - run: python -m build
+      - run: twine check dist/*
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: dist/
+
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    environment: pypi
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist/
+      - uses: pypa/gh-action-pypi-publish@release/v1

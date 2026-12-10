@@ -1,0 +1,2422 @@
+{
+  "meta": {
+    "model": {
+      "name": "gemma-hf",
+      "provider": "huggingface",
+      "model": "google/gemma-4-31B-it",
+      "base_url": null,
+      "options": {
+        "hf_provider": "deepinfra",
+        "max_tokens": 6000
+      },
+      "price_per_mtok": {
+        "input": 0.2,
+        "output": 0.4
+      },
+      "price_date": "2026-12-08"
+    },
+    "dataset": {
+      "name": "nfe-privada",
+      "split": "todos",
+      "kind": "pasta",
+      "path": "data/private/nfe/conjunto",
+      "sha256": "b479ace0467e77074f1c7cef824c26abc89bb71086813e997e384bac3d6ebb4e"
+    },
+    "n_docs": 67,
+    "n_records": 67,
+    "prompt_sha256": "2f025f40cd34f7099c2528121ce261cddc88404783ab13379d8c6aa98e1dcb40",
+    "corrections": null,
+    "bootstrap": {
+      "n_boot": 1000,
+      "seed": 20261202,
+      "level": 0.95,
+      "unit": "documento"
+    },
+    "generated_at": "2026-12-09T20:21:01+00:00",
+    "package_version": "0.1.0"
+  },
+  "overall": {
+    "n_docs": 67,
+    "n_fields": 727,
+    "correct": 447,
+    "accuracy": 0.6148555708390646,
+    "ci95": [
+      0.5612104539202201,
+      0.6602685996788544
+    ],
+    "docs_all_correct": 0,
+    "outcomes": {
+      "correto": 447,
+      "errado": 225,
+      "omitido": 48,
+      "inventado": 7
+    },
+    "errors": {
+      "leitura": 221,
+      "estrutura": 59
+    },
+    "correct_format_only": 2,
+    "ignored_fields": 13
+  },
+  "by_type": {
+    "nfe": {
+      "n_docs": 67,
+      "n_fields": 727,
+      "correct": 447,
+      "accuracy": 0.6148555708390646,
+      "ci95": [
+        0.5612104539202201,
+        0.6602685996788544
+      ],
+      "docs_all_correct": 0,
+      "outcomes": {
+        "correto": 447,
+        "errado": 225,
+        "omitido": 48,
+        "inventado": 7
+      },
+      "errors": {
+        "leitura": 221,
+        "estrutura": 59
+      },
+      "correct_format_only": 2,
+      "ignored_fields": 13,
+      "fields": {
+        "tipo_documento": {
+          "kind": "enum",
+          "n": 67,
+          "correct": 63,
+          "accuracy": 0.9402985074626866,
+          "ci95": [
+            0.8805970149253731,
+            0.9850746268656716
+          ],
+          "outcomes": {
+            "correto": 63,
+            "errado": 3,
+            "omitido": 1
+          },
+          "details": {
+            "omitido:sem_resposta": 1
+          },
+          "errors": {
+            "leitura": 3,
+            "estrutura": 1
+          }
+        },
+        "chave_acesso": {
+          "kind": "chave_nfe",
+          "n": 66,
+          "correct": 1,
+          "accuracy": 0.015151515151515152,
+          "ci95": [
+            0.0,
+            0.045454545454545456
+          ],
+          "outcomes": {
+            "errado": 59,
+            "omitido": 6,
+            "correto": 1
+          },
+          "details": {
+            "errado:dv_invalido": 58,
+            "omitido:sem_resposta": 1
+          },
+          "errors": {
+            "leitura": 59,
+            "estrutura": 6
+          }
+        },
+        "data_emissao": {
+          "kind": "data",
+          "n": 66,
+          "correct": 37,
+          "accuracy": 0.5606060606060606,
+          "ci95": [
+            0.4393939393939394,
+            0.6818181818181818
+          ],
+          "outcomes": {
+            "errado": 24,
+            "correto": 37,
+            "inventado": 4,
+            "omitido": 1
+          },
+          "details": {
+            "errado:dia_mes_trocados": 5,
+            "omitido:sem_resposta": 1
+          },
+          "errors": {
+            "leitura": 24,
+            "estrutura": 5
+          }
+        },
+        "desconto": {
+          "kind": "moeda",
+          "n": 66,
+          "correct": 61,
+          "accuracy": 0.9242424242424242,
+          "ci95": [
+            0.8484848484848485,
+            0.9848484848484849
+          ],
+          "outcomes": {
+            "correto": 61,
+            "inventado": 1,
+            "omitido": 3,
+            "errado": 1
+          },
+          "details": {
+            "omitido:sem_resposta": 1
+          },
+          "errors": {
+            "estrutura": 4,
+            "leitura": 1
+          }
+        },
+        "destinatario_documento": {
+          "kind": "cpf_cnpj",
+          "n": 66,
+          "correct": 21,
+          "accuracy": 0.3181818181818182,
+          "ci95": [
+            0.19696969696969696,
+            0.4393939393939394
+          ],
+          "outcomes": {
+            "errado": 26,
+            "correto": 21,
+            "omitido": 18,
+            "inventado": 1
+          },
+          "details": {
+            "errado:dv_invalido": 26,
+            "omitido:sem_resposta": 1
+          },
+          "errors": {
+            "leitura": 26,
+            "estrutura": 19
+          }
+        },
+        "emitente_cnpj": {
+          "kind": "cnpj",
+          "n": 66,
+          "correct": 21,
+          "accuracy": 0.3181818181818182,
+          "ci95": [
+            0.21212121212121213,
+            0.4393939393939394
+          ],
+          "outcomes": {
+            "errado": 40,
+            "correto": 21,
+            "omitido": 5
+          },
+          "details": {
+            "errado:dv_invalido": 39,
+            "omitido:sem_resposta": 1
+          },
+          "errors": {
+            "leitura": 40,
+            "estrutura": 5
+          }
+        },
+        "emitente_razao_social": {
+          "kind": "texto",
+          "n": 66,
+          "correct": 39,
+          "accuracy": 0.5909090909090909,
+          "ci95": [
+            0.48484848484848486,
+            0.7121212121212122
+          ],
+          "outcomes": {
+            "errado": 26,
+            "correto": 39,
+            "omitido": 1
+          },
+          "details": {
+            "correto:so_formato": 2,
+            "omitido:sem_resposta": 1
+          },
+          "errors": {
+            "leitura": 26,
+            "estrutura": 1
+          }
+        },
+        "numero": {
+          "kind": "inteiro",
+          "n": 66,
+          "correct": 37,
+          "accuracy": 0.5606060606060606,
+          "ci95": [
+            0.4393939393939394,
+            0.6818181818181818
+          ],
+          "outcomes": {
+            "correto": 37,
+            "errado": 26,
+            "omitido": 3
+          },
+          "details": {
+            "errado:campo_trocado": 3,
+            "omitido:sem_resposta": 1
+          },
+          "errors": {
+            "leitura": 23,
+            "estrutura": 6
+          }
+        },
+        "serie": {
+          "kind": "inteiro",
+          "n": 66,
+          "correct": 52,
+          "accuracy": 0.7878787878787878,
+          "ci95": [
+            0.696969696969697,
+            0.8787878787878788
+          ],
+          "outcomes": {
+            "correto": 52,
+            "omitido": 3,
+            "errado": 11
+          },
+          "details": {
+            "omitido:sem_resposta": 1
+          },
+          "errors": {
+            "estrutura": 3,
+            "leitura": 11
+          }
+        },
+        "valor_produtos": {
+          "kind": "moeda",
+          "n": 66,
+          "correct": 56,
+          "accuracy": 0.8484848484848485,
+          "ci95": [
+            0.7424242424242424,
+            0.9242424242424242
+          ],
+          "outcomes": {
+            "errado": 4,
+            "correto": 56,
+            "inventado": 1,
+            "omitido": 5
+          },
+          "details": {
+            "errado:campo_trocado": 1,
+            "omitido:sem_resposta": 1
+          },
+          "errors": {
+            "estrutura": 7,
+            "leitura": 3
+          }
+        },
+        "valor_total": {
+          "kind": "moeda",
+          "n": 66,
+          "correct": 59,
+          "accuracy": 0.8939393939393939,
+          "ci95": [
+            0.803030303030303,
+            0.9696969696969697
+          ],
+          "outcomes": {
+            "correto": 59,
+            "errado": 5,
+            "omitido": 2
+          },
+          "details": {
+            "omitido:sem_resposta": 1
+          },
+          "errors": {
+            "leitura": 5,
+            "estrutura": 2
+          }
+        }
+      },
+      "lists": {
+        "itens": {
+          "n_docs": 64,
+          "n_expected": 832,
+          "n_predicted": 807,
+          "correct": 475,
+          "omitted": 177,
+          "invented": 152,
+          "precision": 0.5885997521685254,
+          "recall": 0.5709134615384616,
+          "f1": 0.5796217205613179,
+          "fields": {
+            "descricao": {
+              "correct": 172,
+              "pairs": 655,
+              "accuracy": 0.26259541984732826
+            },
+            "quantidade": {
+              "correct": 533,
+              "pairs": 655,
+              "accuracy": 0.8137404580152672
+            },
+            "valor_unitario": {
+              "correct": 507,
+              "pairs": 655,
+              "accuracy": 0.7740458015267175
+            },
+            "valor_total": {
+              "correct": 543,
+              "pairs": 655,
+              "accuracy": 0.8290076335877863
+            }
+          }
+        }
+      }
+    }
+  },
+  "cost": {
+    "n_calls": 67,
+    "n_errors": 1,
+    "pages": {
+      "mean": 1.0,
+      "max": 1,
+      "truncated_docs": 0
+    },
+    "measured_on": [
+      "2026-12-09"
+    ],
+    "latency_s": {
+      "p50": 16.892628785999477,
+      "p95": 46.46356773249954,
+      "max": 60.07820991400149,
+      "mean": 19.24019158093969
+    },
+    "tokens_mean": {
+      "input": 1343.7424242424242,
+      "output": 1027.1060606060605
+    },
+    "cost_usd": {
+      "per_doc_mean": 0.0006795909090909092,
+      "total": 0.044853000000000004,
+      "per_1000_docs": 0.6795909090909091,
+      "price_per_mtok": {
+        "input": 0.2,
+        "output": 0.4
+      },
+      "price_date": "2026-12-08"
+    }
+  },
+  "docs": [
+    {
+      "id": "doc-0001",
+      "type": "nfe",
+      "fields": {
+        "tipo_documento": "correto",
+        "chave_acesso": [
+          "errado",
+          "dv_invalido"
+        ],
+        "numero": "correto",
+        "serie": "correto",
+        "data_emissao": "errado",
+        "emitente_cnpj": [
+          "errado",
+          "dv_invalido"
+        ],
+        "emitente_razao_social": "errado",
+        "destinatario_documento": [
+          "errado",
+          "dv_invalido"
+        ],
+        "valor_produtos": [
+          "errado",
+          "campo_trocado"
+        ],
+        "desconto": "correto",
+        "valor_total": "correto"
+      },
+      "lists": {
+        "itens": {
+          "n_expected": 17,
+          "n_predicted": 18,
+          "correct": 10
+        }
+      }
+    },
+    {
+      "id": "doc-0002",
+      "type": "nfe",
+      "fields": {
+        "tipo_documento": "correto",
+        "chave_acesso": [
+          "errado",
+          "dv_invalido"
+        ],
+        "numero": "errado",
+        "serie": "correto",
+        "data_emissao": "correto",
+        "emitente_cnpj": [
+          "errado",
+          "dv_invalido"
+        ],
+        "emitente_razao_social": "errado",
+        "destinatario_documento": [
+          "errado",
+          "dv_invalido"
+        ],
+        "valor_produtos": "correto",
+        "desconto": "correto",
+        "valor_total": "correto"
+      },
+      "lists": {
+        "itens": {
+          "n_expected": 16,
+          "n_predicted": 16,
+          "correct": 12
+        }
+      }
+    },
+    {
+      "id": "doc-0003",
+      "type": "nfe",
+      "fields": {
+        "tipo_documento": "correto",
+        "chave_acesso": "omitido",
+        "numero": "omitido",
+        "serie": "omitido",
+        "data_emissao": "correto",
+        "emitente_cnpj": [
+          "errado",
+          "dv_invalido"
+        ],
+        "emitente_razao_social": "errado",
+        "destinatario_documento": [
+          "errado",
+          "dv_invalido"
+        ],
+        "valor_produtos": "correto",
+        "desconto": "correto",
+        "valor_total": "correto"
+      },
+      "lists": {
+        "itens": {
+          "n_expected": 23,
+          "n_predicted": 23,
+          "correct": 17
+        }
+      }
+    },
+    {
+      "id": "doc-0004",
+      "type": "nfe",
+      "fields": {
+        "tipo_documento": "correto",
+        "chave_acesso": [
+          "errado",
+          "dv_invalido"
+        ],
+        "numero": "omitido",
+        "serie": "omitido",
+        "data_emissao": "correto",
+        "emitente_cnpj": "correto",
+        "emitente_razao_social": "errado",
+        "destinatario_documento": [
+          "errado",
+          "dv_invalido"
+        ],
+        "valor_produtos": "correto",
+        "desconto": "correto",
+        "valor_total": "correto"
+      },
+      "lists": {
+        "itens": {
+          "n_expected": 14,
+          "n_predicted": 14,
+          "correct": 14
+        }
+      }
+    },
+    {
+      "id": "doc-0005",
+      "type": "nfe",
+      "fields": {
+        "tipo_documento": "correto",
+        "chave_acesso": [
+          "errado",
+          "dv_invalido"
+        ],
+        "numero": "correto",
+        "serie": "correto",
+        "data_emissao": "correto",
+        "emitente_cnpj": "correto",
+        "emitente_razao_social": "errado",
+        "destinatario_documento": "correto",
+        "valor_produtos": "correto",
+        "desconto": "correto",
+        "valor_total": "correto"
+      },
+      "lists": {
+        "itens": {
+          "n_expected": 2,
+          "n_predicted": 2,
+          "correct": 2
+        }
+      }
+    },
+    {
+      "id": "doc-0006",
+      "type": "nfe",
+      "fields": {
+        "tipo_documento": "correto",
+        "chave_acesso": "omitido",
+        "numero": "errado",
+        "serie": "errado",
+        "data_emissao": "errado",
+        "emitente_cnpj": [
+          "errado",
+          "dv_invalido"
+        ],
+        "emitente_razao_social": "errado",
+        "destinatario_documento": "omitido",
+        "valor_produtos": "inventado",
+        "desconto": "inventado",
+        "valor_total": "errado"
+      }
+    },
+    {
+      "id": "doc-0007",
+      "type": "nfe",
+      "fields": {
+        "tipo_documento": "correto",
+        "chave_acesso": "errado",
+        "numero": "correto",
+        "serie": "correto",
+        "data_emissao": "correto",
+        "emitente_cnpj": "errado",
+        "emitente_razao_social": "errado",
+        "destinatario_documento": "omitido",
+        "valor_produtos": "correto",
+        "desconto": "correto",
+        "valor_total": "correto"
+      },
+      "lists": {
+        "itens": {
+          "n_expected": 3,
+          "n_predicted": 3,
+          "correct": 0
+        }
+      }
+    },
+    {
+      "id": "doc-0008",
+      "type": "nfe",
+      "fields": {
+        "tipo_documento": "correto",
+        "chave_acesso": [
+          "errado",
+          "dv_invalido"
+        ],
+        "numero": "errado",
+        "serie": "correto",
+        "data_emissao": "errado",
+        "emitente_cnpj": [
+          "errado",
+          "dv_invalido"
+        ],
+        "emitente_razao_social": "errado",
+        "destinatario_documento": "omitido",
+        "valor_produtos": "errado",
+        "desconto": "correto",
+        "valor_total": "errado"
+      },
+      "lists": {
+        "itens": {
+          "n_expected": 24,
+          "n_predicted": 24,
+          "correct": 14
+        }
+      }
+    },
+    {
+      "id": "doc-0009",
+      "type": "nfe",
+      "fields": {
+        "tipo_documento": "correto",
+        "chave_acesso": [
+          "errado",
+          "dv_invalido"
+        ],
+        "numero": "errado",
+        "serie": "errado",
+        "data_emissao": "correto",
+        "emitente_cnpj": [
+          "errado",
+          "dv_invalido"
+        ],
+        "emitente_razao_social": "errado",
+        "destinatario_documento": "omitido",
+        "valor_produtos": "errado",
+        "desconto": "omitido",
+        "valor_total": "errado"
+      },
+      "lists": {
+        "itens": {
+          "n_expected": 16,
+          "n_predicted": 29,
+          "correct": 1
+        }
+      }
+    },
+    {
+      "id": "doc-0010",
+      "type": "nfe",
+      "fields": {
+        "tipo_documento": "correto",
+        "chave_acesso": [
+          "errado",
+          "dv_invalido"
+        ],
+        "numero": "errado",
+        "serie": "correto",
+        "data_emissao": "errado",
+        "emitente_cnpj": [
+          "errado",
+          "dv_invalido"
+        ],
+        "emitente_razao_social": "errado",
+        "destinatario_documento": "omitido",
+        "valor_produtos": "correto",
+        "desconto": "errado",
+        "valor_total": "errado"
+      },
+      "lists": {
+        "itens": {
+          "n_expected": 37,
+          "n_predicted": 38,
+          "correct": 22
+        }
+      }
+    },
+    {
+      "id": "doc-0011",
+      "type": "nfe",
+      "fields": {
+        "tipo_documento": "correto",
+        "chave_acesso": [
+          "errado",
+          "dv_invalido"
+        ],
+        "numero": [
+          "errado",
+          "campo_trocado"
+        ],
+        "serie": "errado",
+        "data_emissao": "errado",
+        "emitente_cnpj": [
+          "errado",
+          "dv_invalido"
+        ],
+        "emitente_razao_social": "errado",
+        "destinatario_documento": [
+          "errado",
+          "dv_invalido"
+        ],
+        "valor_produtos": "correto",
+        "desconto": "correto",
+        "valor_total": "correto"
+      },
+      "lists": {
+        "itens": {
+          "n_expected": 2,
+          "n_predicted": 2,
+          "correct": 0
+        }
+      }
+    },
+    {
+      "id": "doc-0012",
+      "type": "nfe",
+      "fields": {
+        "tipo_documento": "correto",
+        "chave_acesso": [
+          "errado",
+          "dv_invalido"
+        ],
+        "numero": "errado",
+        "serie": "errado",
+        "data_emissao": "errado",
+        "emitente_cnpj": [
+          "errado",
+          "dv_invalido"
+        ],
+        "emitente_razao_social": "errado",
+        "destinatario_documento": "omitido",
+        "valor_produtos": "correto",
+        "desconto": "correto",
+        "valor_total": "correto"
+      },
+      "lists": {
+        "itens": {
+          "n_expected": 6,
+          "n_predicted": 6,
+          "correct": 0
+        }
+      }
+    },
+    {
+      "id": "doc-0013",
+      "type": "nfe",
+      "fields": {
+        "tipo_documento": "correto",
+        "chave_acesso": [
+          "errado",
+          "dv_invalido"
+        ],
+        "numero": [
+          "errado",
+          "campo_trocado"
+        ],
+        "serie": "errado",
+        "data_emissao": "correto",
+        "emitente_cnpj": [
+          "errado",
+          "dv_invalido"
+        ],
+        "emitente_razao_social": "errado",
+        "destinatario_documento": [
+          "errado",
+          "dv_invalido"
+        ],
+        "valor_produtos": "correto",
+        "desconto": "correto",
+        "valor_total": "correto"
+      },
+      "lists": {
+        "itens": {
+          "n_expected": 8,
+          "n_predicted": 8,
+          "correct": 6
+        }
+      }
+    },
+    {
+      "id": "doc-0014",
+      "type": "nfe",
+      "fields": {
+        "tipo_documento": "correto",
+        "chave_acesso": [
+          "errado",
+          "dv_invalido"
+        ],
+        "numero": "correto",
+        "serie": "correto",
+        "data_emissao": "errado",
+        "emitente_cnpj": [
+          "errado",
+          "dv_invalido"
+        ],
+        "emitente_razao_social": "correto",
+        "destinatario_documento": [
+          "errado",
+          "dv_invalido"
+        ],
+        "valor_produtos": "correto",
+        "desconto": "correto",
+        "valor_total": "correto"
+      },
+      "lists": {
+        "itens": {
+          "n_expected": 24,
+          "n_predicted": 25,
+          "correct": 12
+        }
+      }
+    },
+    {
+      "id": "doc-0015",
+      "type": "nfe",
+      "fields": {
+        "tipo_documento": "correto",
+        "chave_acesso": [
+          "errado",
+          "dv_invalido"
+        ],
+        "numero": "correto",
+        "serie": "correto",
+        "data_emissao": [
+          "errado",
+          "dia_mes_trocados"
+        ],
+        "emitente_cnpj": [
+          "errado",
+          "dv_invalido"
+        ],
+        "emitente_razao_social": "errado",
+        "destinatario_documento": "omitido",
+        "valor_produtos": "correto",
+        "desconto": "correto",
+        "valor_total": "correto"
+      },
+      "lists": {
+        "itens": {
+          "n_expected": 9,
+          "n_predicted": 9,
+          "correct": 2
+        }
+      }
+    },
+    {
+      "id": "doc-0016",
+      "type": "nfe",
+      "fields": {
+        "tipo_documento": "correto",
+        "chave_acesso": "omitido",
+        "numero": "correto",
+        "serie": "correto",
+        "data_emissao": "errado",
+        "emitente_cnpj": [
+          "errado",
+          "dv_invalido"
+        ],
+        "emitente_razao_social": "errado",
+        "destinatario_documento": "omitido",
+        "valor_produtos": "correto",
+        "desconto": "correto",
+        "valor_total": "correto"
+      },
+      "lists": {
+        "itens": {
+          "n_expected": 13,
+          "n_predicted": 13,
+          "correct": 8
+        }
+      }
+    },
+    {
+      "id": "doc-0017",
+      "type": "nfe",
+      "fields": {
+        "tipo_documento": "correto",
+        "chave_acesso": [
+          "errado",
+          "dv_invalido"
+        ],
+        "numero": "errado",
+        "serie": "correto",
+        "data_emissao": "correto",
+        "emitente_cnpj": [
+          "errado",
+          "dv_invalido"
+        ],
+        "emitente_razao_social": "correto",
+        "destinatario_documento": [
+          "errado",
+          "dv_invalido"
+        ],
+        "valor_produtos": "correto",
+        "desconto": "correto",
+        "valor_total": "correto"
+      },
+      "lists": {
+        "itens": {
+          "n_expected": 6,
+          "n_predicted": 8,
+          "correct": 1
+        }
+      }
+    },
+    {
+      "id": "doc-0018",
+      "type": "nfe",
+      "fields": {
+        "tipo_documento": "correto",
+        "chave_acesso": [
+          "errado",
+          "dv_invalido"
+        ],
+        "numero": "correto",
+        "serie": "correto",
+        "data_emissao": [
+          "errado",
+          "dia_mes_trocados"
+        ],
+        "emitente_cnpj": [
+          "errado",
+          "dv_invalido"
+        ],
+        "emitente_razao_social": "correto",
+        "destinatario_documento": [
+          "errado",
+          "dv_invalido"
+        ],
+        "valor_produtos": "correto",
+        "desconto": "correto",
+        "valor_total": "correto"
+      },
+      "lists": {
+        "itens": {
+          "n_expected": 15,
+          "n_predicted": 15,
+          "correct": 14
+        }
+      }
+    },
+    {
+      "id": "doc-0019",
+      "type": "nfe",
+      "fields": {
+        "tipo_documento": "correto",
+        "chave_acesso": [
+          "errado",
+          "dv_invalido"
+        ],
+        "numero": "correto",
+        "serie": "correto",
+        "data_emissao": "correto",
+        "emitente_cnpj": [
+          "errado",
+          "dv_invalido"
+        ],
+        "emitente_razao_social": "correto",
+        "destinatario_documento": "omitido",
+        "valor_produtos": "correto",
+        "desconto": "correto",
+        "valor_total": "correto"
+      },
+      "lists": {
+        "itens": {
+          "n_expected": 17,
+          "n_predicted": 17,
+          "correct": 13
+        }
+      }
+    },
+    {
+      "id": "doc-0020",
+      "type": "nfe",
+      "fields": {
+        "tipo_documento": "correto",
+        "chave_acesso": [
+          "errado",
+          "dv_invalido"
+        ],
+        "numero": "correto",
+        "serie": "correto",
+        "data_emissao": "errado",
+        "emitente_cnpj": "correto",
+        "emitente_razao_social": "errado",
+        "destinatario_documento": [
+          "errado",
+          "dv_invalido"
+        ],
+        "valor_produtos": "correto",
+        "desconto": "correto",
+        "valor_total": "correto"
+      },
+      "lists": {
+        "itens": {
+          "n_expected": 7,
+          "n_predicted": 7,
+          "correct": 7
+        }
+      }
+    },
+    {
+      "id": "doc-0021",
+      "type": "nfe",
+      "fields": {
+        "tipo_documento": "correto",
+        "chave_acesso": [
+          "errado",
+          "dv_invalido"
+        ],
+        "numero": "errado",
+        "serie": "errado",
+        "data_emissao": "errado",
+        "emitente_cnpj": [
+          "errado",
+          "dv_invalido"
+        ],
+        "emitente_razao_social": [
+          "correto",
+          "so_formato"
+        ],
+        "destinatario_documento": "omitido",
+        "valor_produtos": "correto",
+        "desconto": "correto",
+        "valor_total": "correto"
+      },
+      "lists": {
+        "itens": {
+          "n_expected": 27,
+          "n_predicted": 32,
+          "correct": 2
+        }
+      }
+    },
+    {
+      "id": "doc-0022",
+      "type": "nfe",
+      "fields": {
+        "tipo_documento": "correto",
+        "chave_acesso": [
+          "errado",
+          "dv_invalido"
+        ],
+        "numero": "errado",
+        "serie": "correto",
+        "data_emissao": "errado",
+        "emitente_cnpj": [
+          "errado",
+          "dv_invalido"
+        ],
+        "emitente_razao_social": "correto",
+        "destinatario_documento": "omitido",
+        "valor_produtos": "correto",
+        "desconto": "correto",
+        "valor_total": "correto"
+      },
+      "lists": {
+        "itens": {
+          "n_expected": 15,
+          "n_predicted": 15,
+          "correct": 14
+        }
+      }
+    },
+    {
+      "id": "doc-0023",
+      "type": "nfe",
+      "fields": {
+        "tipo_documento": "correto",
+        "chave_acesso": [
+          "errado",
+          "dv_invalido"
+        ],
+        "numero": "correto",
+        "serie": "errado",
+        "data_emissao": "correto",
+        "emitente_cnpj": [
+          "errado",
+          "dv_invalido"
+        ],
+        "emitente_razao_social": "correto",
+        "destinatario_documento": [
+          "errado",
+          "dv_invalido"
+        ],
+        "valor_produtos": "correto",
+        "desconto": "omitido",
+        "valor_total": "correto"
+      },
+      "lists": {
+        "itens": {
+          "n_expected": 21,
+          "n_predicted": 24,
+          "correct": 19
+        }
+      }
+    },
+    {
+      "id": "doc-0024",
+      "type": "nfe",
+      "fields": {
+        "tipo_documento": "correto",
+        "chave_acesso": [
+          "errado",
+          "dv_invalido"
+        ],
+        "numero": "errado",
+        "serie": "correto",
+        "data_emissao": "inventado",
+        "emitente_cnpj": [
+          "errado",
+          "dv_invalido"
+        ],
+        "emitente_razao_social": "correto",
+        "destinatario_documento": "correto",
+        "valor_produtos": "correto",
+        "desconto": "correto",
+        "valor_total": "correto"
+      },
+      "lists": {
+        "itens": {
+          "n_expected": 36,
+          "n_predicted": 42,
+          "correct": 19
+        }
+      }
+    },
+    {
+      "id": "doc-0025",
+      "type": "nfe",
+      "fields": {
+        "tipo_documento": "correto",
+        "chave_acesso": [
+          "errado",
+          "dv_invalido"
+        ],
+        "numero": "correto",
+        "serie": "correto",
+        "data_emissao": "errado",
+        "emitente_cnpj": [
+          "errado",
+          "dv_invalido"
+        ],
+        "emitente_razao_social": [
+          "correto",
+          "so_formato"
+        ],
+        "destinatario_documento": "correto",
+        "valor_produtos": "correto",
+        "desconto": "correto",
+        "valor_total": "correto"
+      },
+      "lists": {
+        "itens": {
+          "n_expected": 21,
+          "n_predicted": 22,
+          "correct": 16
+        }
+      }
+    },
+    {
+      "id": "doc-0026",
+      "type": "nfe",
+      "fields": {
+        "tipo_documento": "correto",
+        "chave_acesso": [
+          "errado",
+          "dv_invalido"
+        ],
+        "numero": "correto",
+        "serie": "correto",
+        "data_emissao": "inventado",
+        "emitente_cnpj": [
+          "errado",
+          "dv_invalido"
+        ],
+        "emitente_razao_social": "errado",
+        "destinatario_documento": "correto",
+        "valor_produtos": "correto",
+        "desconto": "correto",
+        "valor_total": "correto"
+      },
+      "lists": {
+        "itens": {
+          "n_expected": 22,
+          "n_predicted": 27,
+          "correct": 18
+        }
+      }
+    },
+    {
+      "id": "doc-0027",
+      "type": "nfe",
+      "fields": {
+        "tipo_documento": "correto",
+        "chave_acesso": [
+          "errado",
+          "dv_invalido"
+        ],
+        "numero": "correto",
+        "serie": "correto",
+        "data_emissao": [
+          "errado",
+          "dia_mes_trocados"
+        ],
+        "emitente_cnpj": [
+          "errado",
+          "dv_invalido"
+        ],
+        "emitente_razao_social": "correto",
+        "destinatario_documento": "correto",
+        "valor_produtos": "correto",
+        "desconto": "correto",
+        "valor_total": "correto"
+      },
+      "lists": {
+        "itens": {
+          "n_expected": 11,
+          "n_predicted": 10,
+          "correct": 10
+        }
+      }
+    },
+    {
+      "id": "doc-0028",
+      "type": "nfe",
+      "fields": {
+        "tipo_documento": "correto",
+        "chave_acesso": [
+          "errado",
+          "dv_invalido"
+        ],
+        "numero": "correto",
+        "serie": "correto",
+        "data_emissao": [
+          "errado",
+          "dia_mes_trocados"
+        ],
+        "emitente_cnpj": "correto",
+        "emitente_razao_social": "correto",
+        "destinatario_documento": [
+          "errado",
+          "dv_invalido"
+        ],
+        "valor_produtos": "correto",
+        "desconto": "correto",
+        "valor_total": "correto"
+      },
+      "lists": {
+        "itens": {
+          "n_expected": 1,
+          "n_predicted": 1,
+          "correct": 1
+        }
+      }
+    },
+    {
+      "id": "doc-0029",
+      "type": "nfe",
+      "fields": {
+        "tipo_documento": "correto",
+        "chave_acesso": [
+          "errado",
+          "dv_invalido"
+        ],
+        "numero": "errado",
+        "serie": "correto",
+        "data_emissao": "correto",
+        "emitente_cnpj": [
+          "errado",
+          "dv_invalido"
+        ],
+        "emitente_razao_social": "correto",
+        "destinatario_documento": [
+          "errado",
+          "dv_invalido"
+        ],
+        "valor_produtos": "correto",
+        "desconto": "correto",
+        "valor_total": "correto"
+      },
+      "lists": {
+        "itens": {
+          "n_expected": 3,
+          "n_predicted": 3,
+          "correct": 3
+        }
+      }
+    },
+    {
+      "id": "doc-0030",
+      "type": "nfe",
+      "fields": {
+        "tipo_documento": "correto",
+        "chave_acesso": [
+          "errado",
+          "dv_invalido"
+        ],
+        "numero": "correto",
+        "serie": "correto",
+        "data_emissao": [
+          "errado",
+          "dia_mes_trocados"
+        ],
+        "emitente_cnpj": "correto",
+        "emitente_razao_social": "correto",
+        "destinatario_documento": [
+          "errado",
+          "dv_invalido"
+        ],
+        "valor_produtos": "correto",
+        "desconto": "correto",
+        "valor_total": "correto"
+      },
+      "lists": {
+        "itens": {
+          "n_expected": 30,
+          "n_predicted": 31,
+          "correct": 15
+        }
+      }
+    },
+    {
+      "id": "doc-0031",
+      "type": "nfe",
+      "fields": {
+        "tipo_documento": "correto",
+        "chave_acesso": [
+          "errado",
+          "dv_invalido"
+        ],
+        "numero": "correto",
+        "serie": "correto",
+        "data_emissao": "errado",
+        "emitente_cnpj": "correto",
+        "emitente_razao_social": "errado",
+        "destinatario_documento": "correto",
+        "valor_produtos": "correto",
+        "desconto": "correto",
+        "valor_total": "correto"
+      },
+      "lists": {
+        "itens": {
+          "n_expected": 36,
+          "n_predicted": 38,
+          "correct": 26
+        }
+      }
+    },
+    {
+      "id": "doc-0032",
+      "type": "nfe",
+      "fields": {
+        "tipo_documento": "correto",
+        "chave_acesso": [
+          "errado",
+          "dv_invalido"
+        ],
+        "numero": "correto",
+        "serie": "correto",
+        "data_emissao": "inventado",
+        "emitente_cnpj": "correto",
+        "emitente_razao_social": "errado",
+        "destinatario_documento": "correto",
+        "valor_produtos": "correto",
+        "desconto": "correto",
+        "valor_total": "correto"
+      },
+      "lists": {
+        "itens": {
+          "n_expected": 16,
+          "n_predicted": 16,
+          "correct": 13
+        }
+      }
+    },
+    {
+      "id": "doc-0033",
+      "type": "nfe",
+      "fields": {
+        "tipo_documento": "correto",
+        "chave_acesso": [
+          "errado",
+          "dv_invalido"
+        ],
+        "numero": "errado",
+        "serie": "errado",
+        "data_emissao": "errado",
+        "emitente_cnpj": [
+          "errado",
+          "dv_invalido"
+        ],
+        "emitente_razao_social": "errado",
+        "destinatario_documento": "omitido",
+        "valor_produtos": "errado",
+        "desconto": "correto",
+        "valor_total": "correto"
+      },
+      "lists": {
+        "itens": {
+          "n_expected": 20,
+          "n_predicted": 20,
+          "correct": 17
+        }
+      }
+    },
+    {
+      "id": "doc-0034",
+      "type": "nfe",
+      "fields": {
+        "tipo_documento": "errado",
+        "chave_acesso": "correto",
+        "numero": "correto",
+        "serie": "correto",
+        "data_emissao": "correto",
+        "emitente_cnpj": "correto",
+        "emitente_razao_social": "correto",
+        "destinatario_documento": "omitido",
+        "valor_produtos": "omitido",
+        "desconto": "correto",
+        "valor_total": "correto"
+      },
+      "lists": {
+        "itens": {
+          "n_expected": 15,
+          "n_predicted": 15,
+          "correct": 15
+        }
+      }
+    },
+    {
+      "id": "doc-0035",
+      "type": "nfe",
+      "fields": {
+        "tipo_documento": "correto",
+        "chave_acesso": "omitido",
+        "numero": "errado",
+        "serie": "errado",
+        "data_emissao": "correto",
+        "emitente_cnpj": [
+          "errado",
+          "dv_invalido"
+        ],
+        "emitente_razao_social": "errado",
+        "destinatario_documento": [
+          "errado",
+          "dv_invalido"
+        ],
+        "valor_produtos": "omitido",
+        "desconto": "correto",
+        "valor_total": "errado"
+      },
+      "lists": {
+        "itens": {
+          "n_expected": 19,
+          "n_predicted": 20,
+          "correct": 3
+        }
+      }
+    },
+    {
+      "id": "doc-0036",
+      "type": "nfe",
+      "fields": {
+        "tipo_documento": "correto",
+        "chave_acesso": [
+          "errado",
+          "dv_invalido"
+        ],
+        "numero": "errado",
+        "serie": "errado",
+        "data_emissao": "correto",
+        "emitente_cnpj": [
+          "errado",
+          "dv_invalido"
+        ],
+        "emitente_razao_social": "correto",
+        "destinatario_documento": "omitido",
+        "valor_produtos": "omitido",
+        "desconto": "correto",
+        "valor_total": "correto"
+      },
+      "lists": {
+        "itens": {
+          "n_expected": 20,
+          "n_predicted": 20,
+          "correct": 12
+        }
+      }
+    },
+    {
+      "id": "doc-0037",
+      "type": "nfe",
+      "fields": {
+        "tipo_documento": "correto",
+        "chave_acesso": [
+          "errado",
+          "dv_invalido"
+        ],
+        "numero": "correto",
+        "serie": "correto",
+        "data_emissao": "correto",
+        "emitente_cnpj": [
+          "errado",
+          "dv_invalido"
+        ],
+        "emitente_razao_social": "correto",
+        "destinatario_documento": [
+          "errado",
+          "dv_invalido"
+        ],
+        "valor_produtos": "correto",
+        "desconto": "correto",
+        "valor_total": "correto"
+      },
+      "lists": {
+        "itens": {
+          "n_expected": 3,
+          "n_predicted": 3,
+          "correct": 3
+        }
+      }
+    },
+    {
+      "id": "doc-0038",
+      "type": "nfe",
+      "fields": {
+        "tipo_documento": "correto",
+        "chave_acesso": [
+          "errado",
+          "dv_invalido"
+        ],
+        "numero": "correto",
+        "serie": "correto",
+        "data_emissao": "correto",
+        "emitente_cnpj": "omitido",
+        "emitente_razao_social": "correto",
+        "destinatario_documento": "correto",
+        "valor_produtos": "correto",
+        "desconto": "correto",
+        "valor_total": "correto"
+      }
+    },
+    {
+      "id": "doc-0039",
+      "type": "nfe",
+      "fields": {
+        "tipo_documento": "correto",
+        "chave_acesso": [
+          "errado",
+          "dv_invalido"
+        ],
+        "numero": "correto",
+        "serie": "errado",
+        "data_emissao": "errado",
+        "emitente_cnpj": "omitido",
+        "emitente_razao_social": "correto",
+        "destinatario_documento": "omitido",
+        "valor_produtos": "correto",
+        "desconto": "correto",
+        "valor_total": "correto"
+      },
+      "lists": {
+        "itens": {
+          "n_expected": 12,
+          "n_predicted": 12,
+          "correct": 12
+        }
+      }
+    },
+    {
+      "id": "doc-0040",
+      "type": "nfe",
+      "fields": {
+        "tipo_documento": "correto",
+        "chave_acesso": [
+          "errado",
+          "dv_invalido"
+        ],
+        "numero": "errado",
+        "serie": "correto",
+        "data_emissao": "correto",
+        "emitente_cnpj": [
+          "errado",
+          "dv_invalido"
+        ],
+        "emitente_razao_social": "errado",
+        "destinatario_documento": [
+          "errado",
+          "dv_invalido"
+        ],
+        "valor_produtos": "omitido",
+        "desconto": "correto",
+        "valor_total": "correto"
+      },
+      "lists": {
+        "itens": {
+          "n_expected": 16,
+          "n_predicted": 16,
+          "correct": 13
+        }
+      }
+    },
+    {
+      "id": "doc-0041",
+      "type": "nfe",
+      "fields": {
+        "tipo_documento": "correto",
+        "chave_acesso": [
+          "errado",
+          "dv_invalido"
+        ],
+        "numero": "errado",
+        "serie": "correto",
+        "data_emissao": "correto",
+        "emitente_cnpj": [
+          "errado",
+          "dv_invalido"
+        ],
+        "emitente_razao_social": "correto",
+        "destinatario_documento": [
+          "errado",
+          "dv_invalido"
+        ],
+        "valor_produtos": "correto",
+        "desconto": "correto",
+        "valor_total": "correto"
+      },
+      "lists": {
+        "itens": {
+          "n_expected": 13,
+          "n_predicted": 15,
+          "correct": 6
+        }
+      }
+    },
+    {
+      "id": "doc-0042",
+      "type": "nfe",
+      "fields": {
+        "tipo_documento": "correto",
+        "chave_acesso": [
+          "errado",
+          "dv_invalido"
+        ],
+        "numero": "errado",
+        "serie": "correto",
+        "data_emissao": "inventado",
+        "emitente_cnpj": "omitido",
+        "emitente_razao_social": "correto",
+        "destinatario_documento": "inventado",
+        "valor_produtos": "correto",
+        "desconto": "correto",
+        "valor_total": "omitido"
+      },
+      "lists": {
+        "itens": {
+          "n_expected": 4,
+          "n_predicted": 4,
+          "correct": 2
+        }
+      }
+    },
+    {
+      "id": "doc-0043",
+      "type": "nfe",
+      "fields": {
+        "tipo_documento": "correto",
+        "chave_acesso": [
+          "errado",
+          "dv_invalido"
+        ],
+        "numero": "correto",
+        "serie": "correto",
+        "data_emissao": "correto",
+        "emitente_cnpj": [
+          "errado",
+          "dv_invalido"
+        ],
+        "emitente_razao_social": "correto",
+        "destinatario_documento": [
+          "errado",
+          "dv_invalido"
+        ],
+        "valor_produtos": "correto",
+        "desconto": "correto",
+        "valor_total": "correto"
+      },
+      "lists": {
+        "itens": {
+          "n_expected": 5,
+          "n_predicted": 5,
+          "correct": 4
+        }
+      }
+    },
+    {
+      "id": "doc-0044",
+      "type": "nfe",
+      "fields": {
+        "tipo_documento": "correto",
+        "chave_acesso": [
+          "errado",
+          "dv_invalido"
+        ],
+        "numero": "correto",
+        "serie": "correto",
+        "data_emissao": "errado",
+        "emitente_cnpj": "correto",
+        "emitente_razao_social": "errado",
+        "destinatario_documento": [
+          "errado",
+          "dv_invalido"
+        ],
+        "valor_produtos": "correto",
+        "desconto": "correto",
+        "valor_total": "correto"
+      },
+      "lists": {
+        "itens": {
+          "n_expected": 1,
+          "n_predicted": 1,
+          "correct": 0
+        }
+      }
+    },
+    {
+      "id": "doc-0045",
+      "type": "nfe",
+      "fields": {
+        "tipo_documento": "correto",
+        "chave_acesso": [
+          "errado",
+          "dv_invalido"
+        ],
+        "numero": "correto",
+        "serie": "correto",
+        "data_emissao": "errado",
+        "emitente_cnpj": [
+          "errado",
+          "dv_invalido"
+        ],
+        "emitente_razao_social": "correto",
+        "destinatario_documento": "correto",
+        "valor_produtos": "correto",
+        "desconto": "correto",
+        "valor_total": "correto"
+      },
+      "lists": {
+        "itens": {
+          "n_expected": 31,
+          "n_predicted": 33,
+          "correct": 15
+        }
+      }
+    },
+    {
+      "id": "doc-0046",
+      "type": "nfe",
+      "fields": {
+        "tipo_documento": "errado"
+      },
+      "lists": {
+        "itens": {
+          "n_expected": 0,
+          "n_predicted": 0,
+          "correct": 0
+        }
+      }
+    },
+    {
+      "id": "doc-0047",
+      "type": "nfe",
+      "fields": {
+        "tipo_documento": "correto",
+        "chave_acesso": [
+          "errado",
+          "dv_invalido"
+        ],
+        "numero": "correto",
+        "serie": "correto",
+        "data_emissao": "errado",
+        "emitente_cnpj": "correto",
+        "emitente_razao_social": "correto",
+        "destinatario_documento": "correto",
+        "valor_produtos": "correto",
+        "desconto": "correto",
+        "valor_total": "correto"
+      },
+      "lists": {
+        "itens": {
+          "n_expected": 12,
+          "n_predicted": 13,
+          "correct": 7
+        }
+      }
+    },
+    {
+      "id": "doc-0048",
+      "type": "nfe",
+      "fields": {
+        "tipo_documento": "correto",
+        "chave_acesso": [
+          "errado",
+          "dv_invalido"
+        ],
+        "numero": "errado",
+        "serie": "correto",
+        "data_emissao": "errado",
+        "emitente_cnpj": "correto",
+        "emitente_razao_social": "correto",
+        "destinatario_documento": [
+          "errado",
+          "dv_invalido"
+        ],
+        "valor_produtos": "correto",
+        "desconto": "correto",
+        "valor_total": "correto"
+      },
+      "lists": {
+        "itens": {
+          "n_expected": 7,
+          "n_predicted": 7,
+          "correct": 1
+        }
+      }
+    },
+    {
+      "id": "doc-0049",
+      "type": "nfe",
+      "fields": {
+        "tipo_documento": "correto",
+        "chave_acesso": "omitido",
+        "numero": "errado",
+        "serie": "correto",
+        "data_emissao": "correto",
+        "emitente_cnpj": "correto",
+        "emitente_razao_social": "correto",
+        "destinatario_documento": "omitido",
+        "valor_produtos": "correto",
+        "desconto": "correto",
+        "valor_total": "correto"
+      },
+      "lists": {
+        "itens": {
+          "n_expected": 0,
+          "n_predicted": 0,
+          "correct": 0
+        }
+      }
+    },
+    {
+      "id": "doc-0050",
+      "type": "nfe",
+      "fields": {
+        "tipo_documento": "correto",
+        "chave_acesso": [
+          "errado",
+          "dv_invalido"
+        ],
+        "numero": "correto",
+        "serie": "correto",
+        "data_emissao": "correto",
+        "emitente_cnpj": [
+          "errado",
+          "dv_invalido"
+        ],
+        "emitente_razao_social": "correto",
+        "destinatario_documento": "correto",
+        "valor_produtos": "correto",
+        "desconto": "correto",
+        "valor_total": "correto"
+      },
+      "lists": {
+        "itens": {
+          "n_expected": 1,
+          "n_predicted": 1,
+          "correct": 1
+        }
+      }
+    },
+    {
+      "id": "doc-0051",
+      "type": "nfe",
+      "fields": {
+        "tipo_documento": "errado",
+        "chave_acesso": [
+          "errado",
+          "dv_invalido"
+        ],
+        "numero": "correto",
+        "serie": "correto",
+        "data_emissao": "correto",
+        "emitente_cnpj": "omitido",
+        "emitente_razao_social": "errado",
+        "destinatario_documento": [
+          "errado",
+          "dv_invalido"
+        ],
+        "valor_produtos": "correto",
+        "desconto": "correto",
+        "valor_total": "correto"
+      }
+    },
+    {
+      "id": "doc-0052",
+      "type": "nfe",
+      "fields": {
+        "tipo_documento": "correto",
+        "chave_acesso": [
+          "errado",
+          "dv_invalido"
+        ],
+        "numero": "errado",
+        "serie": "correto",
+        "data_emissao": "correto",
+        "emitente_cnpj": [
+          "errado",
+          "dv_invalido"
+        ],
+        "emitente_razao_social": "correto",
+        "destinatario_documento": "correto",
+        "valor_produtos": "correto",
+        "desconto": "correto",
+        "valor_total": "correto"
+      },
+      "lists": {
+        "itens": {
+          "n_expected": 2,
+          "n_predicted": 2,
+          "correct": 2
+        }
+      }
+    },
+    {
+      "id": "doc-0053",
+      "type": "nfe",
+      "fields": {
+        "tipo_documento": "correto",
+        "chave_acesso": [
+          "errado",
+          "dv_invalido"
+        ],
+        "numero": "correto",
+        "serie": "correto",
+        "data_emissao": "correto",
+        "emitente_cnpj": "correto",
+        "emitente_razao_social": "errado",
+        "destinatario_documento": "correto",
+        "valor_produtos": "correto",
+        "desconto": "correto",
+        "valor_total": "correto"
+      },
+      "lists": {
+        "itens": {
+          "n_expected": 5,
+          "n_predicted": 5,
+          "correct": 4
+        }
+      }
+    },
+    {
+      "id": "doc-0054",
+      "type": "nfe",
+      "fields": {
+        "tipo_documento": "correto",
+        "chave_acesso": [
+          "errado",
+          "dv_invalido"
+        ],
+        "numero": "correto",
+        "serie": "correto",
+        "data_emissao": "correto",
+        "emitente_cnpj": [
+          "errado",
+          "dv_invalido"
+        ],
+        "emitente_razao_social": "correto",
+        "destinatario_documento": [
+          "errado",
+          "dv_invalido"
+        ],
+        "valor_produtos": "correto",
+        "desconto": "correto",
+        "valor_total": "correto"
+      },
+      "lists": {
+        "itens": {
+          "n_expected": 5,
+          "n_predicted": 5,
+          "correct": 3
+        }
+      }
+    },
+    {
+      "id": "doc-0055",
+      "type": "nfe",
+      "fields": {
+        "tipo_documento": [
+          "omitido",
+          "sem_resposta"
+        ],
+        "chave_acesso": [
+          "omitido",
+          "sem_resposta"
+        ],
+        "numero": [
+          "omitido",
+          "sem_resposta"
+        ],
+        "serie": [
+          "omitido",
+          "sem_resposta"
+        ],
+        "data_emissao": [
+          "omitido",
+          "sem_resposta"
+        ],
+        "emitente_cnpj": [
+          "omitido",
+          "sem_resposta"
+        ],
+        "emitente_razao_social": [
+          "omitido",
+          "sem_resposta"
+        ],
+        "destinatario_documento": [
+          "omitido",
+          "sem_resposta"
+        ],
+        "valor_produtos": [
+          "omitido",
+          "sem_resposta"
+        ],
+        "desconto": [
+          "omitido",
+          "sem_resposta"
+        ],
+        "valor_total": [
+          "omitido",
+          "sem_resposta"
+        ]
+      },
+      "lists": {
+        "itens": {
+          "n_expected": 76,
+          "n_predicted": 0,
+          "correct": 0
+        }
+      }
+    },
+    {
+      "id": "doc-0056",
+      "type": "nfe",
+      "fields": {
+        "tipo_documento": "correto",
+        "chave_acesso": [
+          "errado",
+          "dv_invalido"
+        ],
+        "numero": "errado",
+        "serie": "correto",
+        "data_emissao": "correto",
+        "emitente_cnpj": [
+          "errado",
+          "dv_invalido"
+        ],
+        "emitente_razao_social": "errado",
+        "destinatario_documento": "correto",
+        "valor_produtos": "correto",
+        "desconto": "correto",
+        "valor_total": "correto"
+      },
+      "lists": {
+        "itens": {
+          "n_expected": 3,
+          "n_predicted": 3,
+          "correct": 2
+        }
+      }
+    },
+    {
+      "id": "doc-0057",
+      "type": "nfe",
+      "fields": {
+        "tipo_documento": "correto",
+        "chave_acesso": [
+          "errado",
+          "dv_invalido"
+        ],
+        "numero": "correto",
+        "serie": "correto",
+        "data_emissao": "correto",
+        "emitente_cnpj": "correto",
+        "emitente_razao_social": "correto",
+        "destinatario_documento": "correto",
+        "valor_produtos": "correto",
+        "desconto": "correto",
+        "valor_total": "correto"
+      },
+      "lists": {
+        "itens": {
+          "n_expected": 2,
+          "n_predicted": 2,
+          "correct": 0
+        }
+      }
+    },
+    {
+      "id": "doc-0058",
+      "type": "nfe",
+      "fields": {
+        "tipo_documento": "correto",
+        "chave_acesso": [
+          "errado",
+          "dv_invalido"
+        ],
+        "numero": "correto",
+        "serie": "correto",
+        "data_emissao": "correto",
+        "emitente_cnpj": "correto",
+        "emitente_razao_social": "correto",
+        "destinatario_documento": "correto",
+        "valor_produtos": "correto",
+        "desconto": "correto",
+        "valor_total": "correto"
+      },
+      "lists": {
+        "itens": {
+          "n_expected": 2,
+          "n_predicted": 2,
+          "correct": 2
+        }
+      }
+    },
+    {
+      "id": "doc-0059",
+      "type": "nfe",
+      "fields": {
+        "tipo_documento": "correto",
+        "chave_acesso": [
+          "errado",
+          "dv_invalido"
+        ],
+        "numero": "errado",
+        "serie": "correto",
+        "data_emissao": "correto",
+        "emitente_cnpj": [
+          "errado",
+          "dv_invalido"
+        ],
+        "emitente_razao_social": "correto",
+        "destinatario_documento": "omitido",
+        "valor_produtos": "correto",
+        "desconto": "correto",
+        "valor_total": "correto"
+      },
+      "lists": {
+        "itens": {
+          "n_expected": 18,
+          "n_predicted": 19,
+          "correct": 15
+        }
+      }
+    },
+    {
+      "id": "doc-0060",
+      "type": "nfe",
+      "fields": {
+        "tipo_documento": "correto",
+        "chave_acesso": [
+          "errado",
+          "dv_invalido"
+        ],
+        "numero": "correto",
+        "serie": "correto",
+        "data_emissao": "correto",
+        "emitente_cnpj": "correto",
+        "emitente_razao_social": "correto",
+        "destinatario_documento": "correto",
+        "valor_produtos": "correto",
+        "desconto": "correto",
+        "valor_total": "correto"
+      },
+      "lists": {
+        "itens": {
+          "n_expected": 8,
+          "n_predicted": 11,
+          "correct": 2
+        }
+      }
+    },
+    {
+      "id": "doc-0061",
+      "type": "nfe",
+      "fields": {
+        "tipo_documento": "correto",
+        "chave_acesso": [
+          "errado",
+          "dv_invalido"
+        ],
+        "numero": "correto",
+        "serie": "correto",
+        "data_emissao": "correto",
+        "emitente_cnpj": "correto",
+        "emitente_razao_social": "correto",
+        "destinatario_documento": "correto",
+        "valor_produtos": "correto",
+        "desconto": "correto",
+        "valor_total": "correto"
+      },
+      "lists": {
+        "itens": {
+          "n_expected": 1,
+          "n_predicted": 1,
+          "correct": 1
+        }
+      }
+    },
+    {
+      "id": "doc-0062",
+      "type": "nfe",
+      "fields": {
+        "tipo_documento": "correto",
+        "chave_acesso": [
+          "errado",
+          "dv_invalido"
+        ],
+        "numero": "correto",
+        "serie": "correto",
+        "data_emissao": "correto",
+        "emitente_cnpj": "correto",
+        "emitente_razao_social": "correto",
+        "destinatario_documento": "correto",
+        "valor_produtos": "correto",
+        "desconto": "correto",
+        "valor_total": "correto"
+      },
+      "lists": {
+        "itens": {
+          "n_expected": 1,
+          "n_predicted": 1,
+          "correct": 1
+        }
+      }
+    },
+    {
+      "id": "doc-0063",
+      "type": "nfe",
+      "fields": {
+        "tipo_documento": "correto",
+        "chave_acesso": [
+          "errado",
+          "dv_invalido"
+        ],
+        "numero": [
+          "errado",
+          "campo_trocado"
+        ],
+        "serie": "correto",
+        "data_emissao": "correto",
+        "emitente_cnpj": "correto",
+        "emitente_razao_social": "correto",
+        "destinatario_documento": "correto",
+        "valor_produtos": "correto",
+        "desconto": "correto",
+        "valor_total": "correto"
+      },
+      "lists": {
+        "itens": {
+          "n_expected": 1,
+          "n_predicted": 1,
+          "correct": 1
+        }
+      }
+    },
+    {
+      "id": "doc-0064",
+      "type": "nfe",
+      "fields": {
+        "tipo_documento": "correto",
+        "chave_acesso": [
+          "errado",
+          "dv_invalido"
+        ],
+        "numero": "correto",
+        "serie": "correto",
+        "data_emissao": "correto",
+        "emitente_cnpj": "correto",
+        "emitente_razao_social": "correto",
+        "destinatario_documento": [
+          "errado",
+          "dv_invalido"
+        ],
+        "valor_produtos": "correto",
+        "desconto": "correto",
+        "valor_total": "correto"
+      },
+      "lists": {
+        "itens": {
+          "n_expected": 3,
+          "n_predicted": 3,
+          "correct": 3
+        }
+      }
+    },
+    {
+      "id": "doc-0065",
+      "type": "nfe",
+      "fields": {
+        "tipo_documento": "correto",
+        "chave_acesso": [
+          "errado",
+          "dv_invalido"
+        ],
+        "numero": "errado",
+        "serie": "correto",
+        "data_emissao": "correto",
+        "emitente_cnpj": [
+          "errado",
+          "dv_invalido"
+        ],
+        "emitente_razao_social": "correto",
+        "destinatario_documento": [
+          "errado",
+          "dv_invalido"
+        ],
+        "valor_produtos": "correto",
+        "desconto": "correto",
+        "valor_total": "correto"
+      },
+      "lists": {
+        "itens": {
+          "n_expected": 19,
+          "n_predicted": 20,
+          "correct": 11
+        }
+      }
+    },
+    {
+      "id": "doc-0066",
+      "type": "nfe",
+      "fields": {
+        "tipo_documento": "correto",
+        "chave_acesso": [
+          "errado",
+          "dv_invalido"
+        ],
+        "numero": "correto",
+        "serie": "correto",
+        "data_emissao": "correto",
+        "emitente_cnpj": [
+          "errado",
+          "dv_invalido"
+        ],
+        "emitente_razao_social": "correto",
+        "destinatario_documento": "correto",
+        "valor_produtos": "correto",
+        "desconto": "correto",
+        "valor_total": "correto"
+      },
+      "lists": {
+        "itens": {
+          "n_expected": 5,
+          "n_predicted": 5,
+          "correct": 5
+        }
+      }
+    },
+    {
+      "id": "doc-0067",
+      "type": "nfe",
+      "fields": {
+        "tipo_documento": "correto",
+        "chave_acesso": [
+          "errado",
+          "dv_invalido"
+        ],
+        "numero": "correto",
+        "serie": "correto",
+        "data_emissao": "correto",
+        "emitente_cnpj": "correto",
+        "emitente_razao_social": "correto",
+        "destinatario_documento": [
+          "errado",
+          "dv_invalido"
+        ],
+        "valor_produtos": "correto",
+        "desconto": "correto",
+        "valor_total": "correto"
+      },
+      "lists": {
+        "itens": {
+          "n_expected": 4,
+          "n_predicted": 4,
+          "correct": 1
+        }
+      }
+    }
+  ]
+}

@@ -144,3 +144,53 @@ def canonicalize(
     if isinstance(pred, dict):
         new_pred = {renamed[k]: pred.get(k) for k in properties if k in pred}
     return Canonical(specs=specs, gold=new_gold, pred=new_pred, renamed=renamed)
+
+
+def from_fields(
+    fields: dict[str, FieldSpec],
+    gold: dict[str, Any],
+    pred: dict[str, Any] | None,
+    ignored: frozenset[str] = frozenset(),
+) -> Canonical:
+    """Mesmo papel de ``canonicalize`` para conjuntos que declaram os campos (dataset.toml): os
+    nomes já são os canônicos. Campos em ``ignored`` saem da avaliação deste documento.
+
+    Um ``conjunto`` que o modelo devolveu como lista JSON vira texto separado por vírgula. Com o
+    parâmetro ``zero_e_vazio``, 0 vale como campo vazio dos dois lados (ex.: desconto).
+    """
+    specs: dict[str, FieldSpec] = {}
+    zero_empty: set[str] = set()
+    for n, s in fields.items():
+        if n in ignored:
+            continue
+        if s.params.get("zero_e_vazio"):
+            zero_empty.add(n)
+            s = FieldSpec(
+                s.name, s.kind, {k: v for k, v in s.params.items() if k != "zero_e_vazio"}
+            )
+        specs[n] = s
+
+    def clean(n: str, v: Any) -> Any:
+        if n in zero_empty and _is_zero(v):
+            return None
+        if specs[n].kind == "conjunto" and isinstance(v, list):
+            return ", ".join(str(x) for x in v if x is not None)
+        return v
+
+    new_pred = None
+    if isinstance(pred, dict):
+        new_pred = {n: clean(n, pred[n]) for n in specs if n in pred}
+    return Canonical(
+        specs=specs,
+        gold={n: clean(n, gold.get(n)) for n in specs},
+        pred=new_pred,
+        renamed={n: n for n in specs},
+    )
+
+
+def _is_zero(v: Any) -> bool:
+    if isinstance(v, bool) or v is None:
+        return False
+    if isinstance(v, int | float):
+        return v == 0
+    return isinstance(v, str) and v.strip() in ("0", "0,00", "0.00", "0,0", "0.0")

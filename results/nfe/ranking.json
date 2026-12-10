@@ -1,0 +1,264 @@
+{
+  "dataset": {
+    "name": "nfe-privada",
+    "split": "todos",
+    "kind": "pasta",
+    "path": "data/private/nfe/conjunto",
+    "sha256": "b479ace0467e77074f1c7cef824c26abc89bb71086813e997e384bac3d6ebb4e"
+  },
+  "corrections": null,
+  "n_docs": 67,
+  "warnings": [],
+  "models": [
+    {
+      "name": "qwen-hf-235b",
+      "model": "Qwen/Qwen3-VL-235B-A22B-Instruct",
+      "accuracy": 0.8431911966987621,
+      "ci95": [
+        0.808923011401242,
+        0.8772663877266388
+      ],
+      "errors": {
+        "leitura": 92,
+        "estrutura": 22
+      },
+      "docs_all_correct": 15,
+      "n_docs": 67,
+      "latency_p50": 75.2211214179988,
+      "latency_p95": 203.02971223999805,
+      "cost_per_1000": 1.5537731343283583,
+      "price_date": "2026-12-08",
+      "measured_on": [
+        "2026-12-09"
+      ],
+      "n_errors": 0
+    },
+    {
+      "name": "qwen-hf",
+      "model": "Qwen/Qwen3-VL-8B-Instruct",
+      "accuracy": 0.7771664374140302,
+      "ci95": [
+        0.7340569877883311,
+        0.819545389222451
+      ],
+      "errors": {
+        "leitura": 115,
+        "estrutura": 47
+      },
+      "docs_all_correct": 7,
+      "n_docs": 67,
+      "latency_p50": 13.87266047650155,
+      "latency_p95": 34.43476996449863,
+      "cost_per_1000": 1.5476515151515151,
+      "price_date": "2026-12-03",
+      "measured_on": [
+        "2026-12-09"
+      ],
+      "n_errors": 1,
+      "vs_leader": {
+        "delta": -0.06602475928473177,
+        "ci95": [
+          -0.0963204951856946,
+          -0.035278154681139755
+        ]
+      }
+    },
+    {
+      "name": "gemma-hf",
+      "model": "google/gemma-4-31B-it",
+      "accuracy": 0.6148555708390646,
+      "ci95": [
+        0.5612104539202201,
+        0.6602685996788544
+      ],
+      "errors": {
+        "leitura": 221,
+        "estrutura": 59
+      },
+      "docs_all_correct": 0,
+      "n_docs": 67,
+      "latency_p50": 16.892628785999477,
+      "latency_p95": 46.46356773249954,
+      "cost_per_1000": 0.6795909090909091,
+      "price_date": "2026-12-08",
+      "measured_on": [
+        "2026-12-09"
+      ],
+      "n_errors": 1,
+      "vs_leader": {
+        "delta": -0.22833562585969738,
+        "ci95": [
+          -0.2754669194977967,
+          -0.18588873812754408
+        ]
+      }
+    }
+  ],
+  "by_type": {
+    "nfe": {
+      "qwen-hf-235b": {
+        "accuracy": 0.8431911966987621,
+        "ci95": [
+          0.808923011401242,
+          0.8772663877266388
+        ]
+      },
+      "qwen-hf": {
+        "accuracy": 0.7771664374140302,
+        "ci95": [
+          0.7340569877883311,
+          0.819545389222451
+        ]
+      },
+      "gemma-hf": {
+        "accuracy": 0.6148555708390646,
+        "ci95": [
+          0.5612104539202201,
+          0.6602685996788544
+        ]
+      }
+    }
+  },
+  "fields": {
+    "nfe": [
+      {
+        "field": "tipo_documento",
+        "n": 67,
+        "accuracy": {
+          "qwen-hf-235b": 0.9701492537313433,
+          "qwen-hf": 0.9552238805970149,
+          "gemma-hf": 0.9402985074626866
+        },
+        "best": "qwen-hf-235b",
+        "worst": "gemma-hf",
+        "significant": false
+      },
+      {
+        "field": "chave_acesso",
+        "n": 66,
+        "accuracy": {
+          "qwen-hf-235b": 0.6060606060606061,
+          "qwen-hf": 0.48484848484848486,
+          "gemma-hf": 0.015151515151515152
+        },
+        "best": "qwen-hf-235b",
+        "worst": "gemma-hf",
+        "significant": true
+      },
+      {
+        "field": "data_emissao",
+        "n": 66,
+        "accuracy": {
+          "qwen-hf-235b": 0.6515151515151515,
+          "qwen-hf": 0.6818181818181818,
+          "gemma-hf": 0.5606060606060606
+        },
+        "best": "qwen-hf",
+        "worst": "gemma-hf",
+        "significant": false
+      },
+      {
+        "field": "desconto",
+        "n": 66,
+        "accuracy": {
+          "qwen-hf-235b": 0.9848484848484849,
+          "qwen-hf": 0.9545454545454546,
+          "gemma-hf": 0.9242424242424242
+        },
+        "best": "qwen-hf-235b",
+        "worst": "gemma-hf",
+        "significant": true
+      },
+      {
+        "field": "destinatario_documento",
+        "n": 66,
+        "accuracy": {
+          "qwen-hf-235b": 0.7878787878787878,
+          "qwen-hf": 0.5909090909090909,
+          "gemma-hf": 0.3181818181818182
+        },
+        "best": "qwen-hf-235b",
+        "worst": "gemma-hf",
+        "significant": true
+      },
+      {
+        "field": "emitente_cnpj",
+        "n": 66,
+        "accuracy": {
+          "qwen-hf-235b": 0.7878787878787878,
+          "qwen-hf": 0.7727272727272727,
+          "gemma-hf": 0.3181818181818182
+        },
+        "best": "qwen-hf-235b",
+        "worst": "gemma-hf",
+        "significant": true
+      },
+      {
+        "field": "emitente_razao_social",
+        "n": 66,
+        "accuracy": {
+          "qwen-hf-235b": 0.8333333333333334,
+          "qwen-hf": 0.7727272727272727,
+          "gemma-hf": 0.5909090909090909
+        },
+        "best": "qwen-hf-235b",
+        "worst": "gemma-hf",
+        "significant": true
+      },
+      {
+        "field": "numero",
+        "n": 66,
+        "accuracy": {
+          "qwen-hf-235b": 0.8181818181818182,
+          "qwen-hf": 0.7121212121212122,
+          "gemma-hf": 0.5606060606060606
+        },
+        "best": "qwen-hf-235b",
+        "worst": "gemma-hf",
+        "significant": true
+      },
+      {
+        "field": "serie",
+        "n": 66,
+        "accuracy": {
+          "qwen-hf-235b": 0.9393939393939394,
+          "qwen-hf": 0.8939393939393939,
+          "gemma-hf": 0.7878787878787878
+        },
+        "best": "qwen-hf-235b",
+        "worst": "gemma-hf",
+        "significant": true
+      },
+      {
+        "field": "valor_produtos",
+        "n": 66,
+        "accuracy": {
+          "qwen-hf-235b": 0.9242424242424242,
+          "qwen-hf": 0.8636363636363636,
+          "gemma-hf": 0.8484848484848485
+        },
+        "best": "qwen-hf-235b",
+        "worst": "gemma-hf",
+        "significant": false
+      },
+      {
+        "field": "valor_total",
+        "n": 66,
+        "accuracy": {
+          "qwen-hf-235b": 0.9696969696969697,
+          "qwen-hf": 0.8636363636363636,
+          "gemma-hf": 0.8939393939393939
+        },
+        "best": "qwen-hf-235b",
+        "worst": "qwen-hf",
+        "significant": true
+      }
+    ]
+  },
+  "bootstrap": {
+    "n_boot": 1000,
+    "seed": 20261202,
+    "level": 0.95,
+    "unit": "documento"
+  }
+}

@@ -20,3 +20,5 @@ Primeira versão publicada.
 - **Provedores:** Hugging Face Inference Providers, OpenAI e compatíveis (Ollama, vLLM, LM
   Studio) e Gemini, com várias páginas por chamada. A leitura da resposta tolera cercas
   ```json, texto em volta e números com zero à esquerda (`"serie": 001`).
+- **Documentação:** README com início rápido e extras, e referência completa em
+  `docs/referencia.md` (`dataset.toml`, gabarito, tipos de campo, comandos, `models.toml`).
